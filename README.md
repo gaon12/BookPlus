@@ -64,7 +64,7 @@ Get a key for the [National Library of Korea ISBN metadata API](https://www.nl.g
 $wgBookPlusNationalLibraryOfKoreaApiKey = getenv( 'BOOKPLUS_NLK_API_KEY' ) ?: '';
 ```
 
-When enabled, this provider looks up ISBNs in the Korean registration groups `978-89` and `979-11`. The page labels the date supplied by the library as the expected publication date. Try `Special:BookSources/9791195866786` with a configured key.
+Set `BOOKPLUS_NLK_API_KEY` in the environment of the PHP process serving the test wiki. Keep the value out of the repository and chat messages. When enabled, this provider looks up ISBNs in the Korean registration groups `978-89` and `979-11`. The page labels the date supplied by the library as the expected publication date. Try `Special:BookSources/9791195866786` with a configured key and check that the card links to the National Library of Korea.
 
 ### Google Books
 
