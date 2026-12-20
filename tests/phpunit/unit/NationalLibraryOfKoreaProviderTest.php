@@ -10,7 +10,7 @@ use GuzzleHttp\Psr7\Response;
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
-use MediaWiki\Extension\BookPlus\JsonClient;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Provider\NationalLibraryOfKoreaProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @covers \MediaWiki\Extension\BookPlus\Book
  * @covers \MediaWiki\Extension\BookPlus\BookLookup
  * @covers \MediaWiki\Extension\BookPlus\Isbn
- * @covers \MediaWiki\Extension\BookPlus\JsonClient
+ * @covers \MediaWiki\Extension\BookPlus\CatalogClient
  * @covers \MediaWiki\Extension\BookPlus\Provider\NationalLibraryOfKoreaProvider
  * @covers \MediaWiki\Extension\BookPlus\ProviderUnavailable
  */
@@ -88,7 +88,7 @@ final class NationalLibraryOfKoreaProviderTest extends TestCase {
 	private function providerWithResponse( array $payload, array &$history ): NationalLibraryOfKoreaProvider {
 		$stack = HandlerStack::create( new MockHandler( [ new Response( 200, [], json_encode( $payload ) ) ] ) );
 		$stack->push( Middleware::history( $history ) );
-		$client = new JsonClient( new Client( [ 'handler' => $stack ] ) );
+		$client = new CatalogClient( new Client( [ 'handler' => $stack ] ) );
 		return new NationalLibraryOfKoreaProvider( $client, 'test-key' );
 	}
 }

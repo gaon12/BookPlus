@@ -14,7 +14,43 @@ Open `Special:BookSources/9780980200447` to try an ISBN. The extension uses Medi
 
 ## Providers
 
-BookPlus tries the National Library of Korea for Korean ISBNs first. It then tries Google Books and Open Library in that order. It stops at the first exact edition and keeps all displayed fields from that source.
+BookPlus tries the catalog configured for the longest matching ISBN-13 prefix, then the worldwide providers in order. It stops at the first exact edition and displays the fields supplied by that catalog. Registration groups can cover several countries, so prefix mappings set a lookup preference.
+
+| Catalog | Provider ID | Default ISBN prefixes | API key |
+| --- | --- | --- | --- |
+| National Library of Korea | `nlk` | `97889`, `97911` | Required |
+| [National Diet Library](https://ndlsearch.ndl.go.jp/en/help/api), Japan | `ndl` | `9784` | None |
+| [National Library of France](https://api.bnf.fr/fr/api-sru-catalogue-general), France | `bnf` | `9782`, `97910` | None |
+| [German National Library](https://www.dnb.de/sru), Germany | `dnb` | `9783` | None |
+| Google Books | `google-books` | Worldwide fallback | Required |
+| Open Library | `open-library` | Worldwide fallback | None |
+
+### Set catalog priorities in LocalSettings.php
+
+The settings below reproduce the default catalog priorities. When setting a map or list, include all entries you want to use. Remove a country entry or set its list to `[]` to skip its catalog. Set `$wgBookPlusDefaultCountry` to a country code to try that catalog for ISBNs without a prefix match. The default is an empty string, which goes straight to the worldwide providers for those ISBNs.
+
+```php
+$wgBookPlusIsbnCountries = [
+	'9782' => 'FR',
+	'9783' => 'DE',
+	'9784' => 'JP',
+	'97889' => 'KR',
+	'97910' => 'FR',
+	'97911' => 'KR',
+];
+$wgBookPlusCountryProviders = [
+	'KR' => [ 'nlk' ],
+	'JP' => [ 'ndl' ],
+	'FR' => [ 'bnf' ],
+	'DE' => [ 'dnb' ],
+];
+$wgBookPlusDefaultCountry = '';
+$wgBookPlusWorldwideProviders = [ 'google-books', 'open-library' ];
+```
+
+The prefix map can include longer publisher prefixes when they need a different catalog. For example, a more specific `9782…` entry overrides the broad French-language `9782` entry. Provider IDs that are unavailable, including providers awaiting an API key, are skipped.
+
+The Japanese provider uses the National Diet Library's own catalog dataset. Follow the [NDL Search API terms](https://ndlsearch.ndl.go.jp/en/help/api). The French and German providers use their public SRU catalog APIs.
 
 ### National Library of Korea
 
@@ -40,14 +76,14 @@ Google Books results link to the edition on Google Books and display its attribu
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
+Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the Japanese, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 
 1. Create a class in `includes/Provider/` that implements `BookProvider`. Its input is a valid ISBN-13, including searches entered as an equivalent ISBN-10.
-2. Use `JsonClient` with the provider's fixed HTTPS API endpoint. Map only the matching edition to a `Book`. Use `Book::httpsUrl()` to restrict any link or cover URL from the response to known provider hosts.
+2. Use `CatalogClient::getJson()` or `CatalogClient::getXml()` with the provider's fixed HTTPS endpoint. Map only the matching edition to a `Book`. Use `Book::httpsUrl()` to restrict any link or cover URL from the response to known provider hosts.
 3. Return `null` for unsupported ISBNs and missing matches. Use `ProviderUnavailable` for upstream failures so the lookup can try the next provider.
-4. Add the source link message to `i18n/en.json`, `i18n/ko.json`, and `i18n/qqq.json`. Register the provider in priority order in `includes/ServiceWiring.php`. Use `CachedBookProvider` if the provider permits caching.
+4. Add the source link message to `i18n/en.json` and `i18n/qqq.json`, and translate it in the supported languages. Register a stable provider ID in `includes/ServiceWiring.php`. Use `CachedBookProvider` if the provider permits caching. Add the provider ID to the applicable country or worldwide list in `LocalSettings.php` or in the defaults in `extension.json`.
 5. Add a unit test with representative responses and document any key, attribution, or usage requirements here.
 
 ## Development

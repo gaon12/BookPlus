@@ -13,6 +13,34 @@
 		"BookPlus": [ "i18n" ]
 	},
 	"config": {
+		"BookPlusIsbnCountries": {
+			"value": {
+				"9782": "FR",
+				"9783": "DE",
+				"9784": "JP",
+				"97889": "KR",
+				"97910": "FR",
+				"97911": "KR"
+			},
+			"description": "ISBN-13 prefixes mapped to the country catalog to try. The longest matching prefix wins."
+		},
+		"BookPlusCountryProviders": {
+			"value": {
+				"KR": [ "nlk" ],
+				"JP": [ "ndl" ],
+				"FR": [ "bnf" ],
+				"DE": [ "dnb" ]
+			},
+			"description": "Ordered provider IDs for each country. An empty list disables country-specific lookup for that country."
+		},
+		"BookPlusDefaultCountry": {
+			"value": "",
+			"description": "Country code to try for ISBNs with no matching prefix. An empty value skips country lookup."
+		},
+		"BookPlusWorldwideProviders": {
+			"value": [ "google-books", "open-library" ],
+			"description": "Ordered worldwide provider IDs to try after the country catalog."
+		},
 		"BookPlusGoogleBooksApiKey": {
 			"value": "",
 			"description": "Server-side key for the Google Books API. An empty value disables the provider."

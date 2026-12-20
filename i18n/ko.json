@@ -12,5 +12,8 @@
 	"bookplus-source-openlibrary": "Open Library에서 이 책 보기",
 	"bookplus-source-googlebooks": "Google Books에서 이 책 보기",
 	"bookplus-attribution-googlebooks": "Google 제공",
-	"bookplus-source-nlk": "국립중앙도서관에서 이 책 보기"
+	"bookplus-source-nlk": "국립중앙도서관에서 이 책 보기",
+	"bookplus-source-ndl": "일본 국립국회도서관에서 이 책 보기",
+	"bookplus-source-bnf": "프랑스 국립도서관에서 이 책 보기",
+	"bookplus-source-dnb": "독일 국립도서관에서 이 책 보기"
 }

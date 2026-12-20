@@ -10,7 +10,7 @@ use GuzzleHttp\Psr7\Response;
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
-use MediaWiki\Extension\BookPlus\JsonClient;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Provider\OpenLibraryProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @covers \MediaWiki\Extension\BookPlus\Book
  * @covers \MediaWiki\Extension\BookPlus\BookLookup
  * @covers \MediaWiki\Extension\BookPlus\Isbn
- * @covers \MediaWiki\Extension\BookPlus\JsonClient
+ * @covers \MediaWiki\Extension\BookPlus\CatalogClient
  * @covers \MediaWiki\Extension\BookPlus\Provider\OpenLibraryProvider
  * @covers \MediaWiki\Extension\BookPlus\ProviderUnavailable
  */
@@ -38,7 +38,7 @@ final class OpenLibraryProviderTest extends TestCase {
 			],
 		] ) ) ] ) );
 		$stack->push( Middleware::history( $history ) );
-		$provider = new OpenLibraryProvider( new JsonClient( new Client( [ 'handler' => $stack ] ) ) );
+		$provider = new OpenLibraryProvider( new CatalogClient( new Client( [ 'handler' => $stack ] ) ) );
 		$book = $provider->findBook( self::ISBN );
 
 		$this->assertInstanceOf( Book::class, $book );
@@ -59,7 +59,7 @@ final class OpenLibraryProviderTest extends TestCase {
 		$next = $this->createMock( BookProvider::class );
 		$book = new Book( 'Slow reading', 'bookplus-source-openlibrary', 'https://openlibrary.org' );
 		$next->expects( $this->once() )->method( 'findBook' )->with( self::ISBN )->willReturn( $book );
-		$lookup = new BookLookup( [ new OpenLibraryProvider( new JsonClient( $client ) ), $next ] );
+		$lookup = new BookLookup( [ new OpenLibraryProvider( new CatalogClient( $client ) ), $next ] );
 
 		$this->assertSame( $book, $lookup->findBook( self::ISBN ) );
 	}
@@ -68,7 +68,7 @@ final class OpenLibraryProviderTest extends TestCase {
 		$client = new Client( [ 'handler' => HandlerStack::create( new MockHandler( [
 			new Response( 200, [], '{"ISBN:9780262033848":{"title":"Another edition"}}' ),
 		] ) ) ] );
-		$provider = new OpenLibraryProvider( new JsonClient( $client ) );
+		$provider = new OpenLibraryProvider( new CatalogClient( $client ) );
 
 		$this->assertNull( $provider->findBook( self::ISBN ) );
 	}

@@ -10,7 +10,7 @@ use GuzzleHttp\Psr7\Response;
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
-use MediaWiki\Extension\BookPlus\JsonClient;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @covers \MediaWiki\Extension\BookPlus\Book
  * @covers \MediaWiki\Extension\BookPlus\BookLookup
  * @covers \MediaWiki\Extension\BookPlus\Isbn
- * @covers \MediaWiki\Extension\BookPlus\JsonClient
+ * @covers \MediaWiki\Extension\BookPlus\CatalogClient
  * @covers \MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider
  */
 final class GoogleBooksProviderTest extends TestCase {
@@ -76,10 +76,10 @@ final class GoogleBooksProviderTest extends TestCase {
 		$this->assertNull( ( new BookLookup( [ $provider, $next ] ) )->findBook( self::ISBN ) );
 	}
 
-	private function clientWithResults( array $items, array &$history ): JsonClient {
+	private function clientWithResults( array $items, array &$history ): CatalogClient {
 		$response = new Response( 200, [], json_encode( [ 'totalItems' => count( $items ), 'items' => $items ] ) );
 		$stack = HandlerStack::create( new MockHandler( [ $response ] ) );
 		$stack->push( Middleware::history( $history ) );
-		return new JsonClient( new Client( [ 'handler' => $stack ] ) );
+		return new CatalogClient( new Client( [ 'handler' => $stack ] ) );
 	}
 }

@@ -4,11 +4,11 @@ namespace MediaWiki\Extension\BookPlus\Provider;
 
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookProvider;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Isbn;
-use MediaWiki\Extension\BookPlus\JsonClient;
 
 final class OpenLibraryProvider implements BookProvider {
-	public function __construct( private readonly JsonClient $client ) {
+	public function __construct( private readonly CatalogClient $client ) {
 	}
 
 	public function findBook( string $isbn ): ?Book {
@@ -17,7 +17,7 @@ final class OpenLibraryProvider implements BookProvider {
 		if ( $isbn10 !== null ) {
 			$keys[] = "ISBN:$isbn10";
 		}
-		$payload = $this->client->get( 'https://openlibrary.org/api/books', [
+		$payload = $this->client->getJson( 'https://openlibrary.org/api/books', [
 			'bibkeys' => implode( ',', $keys ),
 			'jscmd' => 'data',
 			'format' => 'json',

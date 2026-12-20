@@ -4,19 +4,19 @@ namespace MediaWiki\Extension\BookPlus\Provider;
 
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookProvider;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Isbn;
-use MediaWiki\Extension\BookPlus\JsonClient;
 use MediaWiki\Extension\BookPlus\ProviderUnavailable;
 
 final class GoogleBooksProvider implements BookProvider {
 	public function __construct(
-		private readonly JsonClient $client,
+		private readonly CatalogClient $client,
 		private readonly string $apiKey,
 	) {
 	}
 
 	public function findBook( string $isbn ): ?Book {
-		$payload = $this->client->get( 'https://www.googleapis.com/books/v1/volumes', [
+		$payload = $this->client->getJson( 'https://www.googleapis.com/books/v1/volumes', [
 			'q' => "isbn:$isbn",
 			'key' => $this->apiKey,
 			'maxResults' => 5,

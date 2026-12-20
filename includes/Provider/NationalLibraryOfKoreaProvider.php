@@ -4,13 +4,13 @@ namespace MediaWiki\Extension\BookPlus\Provider;
 
 use MediaWiki\Extension\BookPlus\Book;
 use MediaWiki\Extension\BookPlus\BookProvider;
+use MediaWiki\Extension\BookPlus\CatalogClient;
 use MediaWiki\Extension\BookPlus\Isbn;
-use MediaWiki\Extension\BookPlus\JsonClient;
 use MediaWiki\Extension\BookPlus\ProviderUnavailable;
 
 final class NationalLibraryOfKoreaProvider implements BookProvider {
 	public function __construct(
-		private readonly JsonClient $client,
+		private readonly CatalogClient $client,
 		private readonly string $apiKey,
 	) {
 	}
@@ -20,7 +20,7 @@ final class NationalLibraryOfKoreaProvider implements BookProvider {
 			return null;
 		}
 
-		$payload = $this->client->get( 'https://www.nl.go.kr/seoji/SearchApi.do', [
+		$payload = $this->client->getJson( 'https://www.nl.go.kr/seoji/SearchApi.do', [
 			'cert_key' => $this->apiKey,
 			'result_style' => 'json',
 			'isbn' => $isbn,

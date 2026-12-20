@@ -12,5 +12,8 @@
 	"bookplus-source-openlibrary": "Link to the book edition on Open Library.",
 	"bookplus-source-googlebooks": "Link to the book edition on Google Books.",
 	"bookplus-attribution-googlebooks": "Alternative text for the Powered by Google badge shown next to a Google Books result.",
-	"bookplus-source-nlk": "Link to the edition in the National Library of Korea ISBN catalog."
+	"bookplus-source-nlk": "Link to the edition in the National Library of Korea ISBN catalog.",
+	"bookplus-source-ndl": "Link to the edition in the Japanese National Diet Library catalog.",
+	"bookplus-source-bnf": "Link to the edition in the National Library of France catalog.",
+	"bookplus-source-dnb": "Link to the edition in the German National Library catalog."
 }

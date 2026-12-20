@@ -12,5 +12,8 @@
 	"bookplus-source-openlibrary": "View this book in Open Library",
 	"bookplus-source-googlebooks": "View this book on Google Books",
 	"bookplus-attribution-googlebooks": "Powered by Google",
-	"bookplus-source-nlk": "View this book at the National Library of Korea"
+	"bookplus-source-nlk": "View this book at the National Library of Korea",
+	"bookplus-source-ndl": "View this book in NDL Search",
+	"bookplus-source-bnf": "View this book at the National Library of France",
+	"bookplus-source-dnb": "View this book at the German National Library"
 }
