@@ -1,0 +1,61 @@
+<?php
+
+namespace MediaWiki\Extension\BookPlus\Provider;
+
+use MediaWiki\Extension\BookPlus\Book;
+use MediaWiki\Extension\BookPlus\BookProvider;
+use MediaWiki\Extension\BookPlus\Isbn;
+use MediaWiki\Extension\BookPlus\JsonClient;
+
+final class OpenLibraryProvider implements BookProvider {
+	public function __construct( private readonly JsonClient $client ) {
+	}
+
+	public function findBook( string $isbn ): ?Book {
+		$keys = [ "ISBN:$isbn" ];
+		$isbn10 = Isbn::toIsbn10( $isbn );
+		if ( $isbn10 !== null ) {
+			$keys[] = "ISBN:$isbn10";
+		}
+		$payload = $this->client->get( 'https://openlibrary.org/api/books', [
+			'bibkeys' => implode( ',', $keys ),
+			'jscmd' => 'data',
+			'format' => 'json',
+		] );
+
+		foreach ( $keys as $key ) {
+			$record = $payload[$key] ?? null;
+			$title = Book::text( $record['title'] ?? null );
+			if ( $title === '' ) {
+				continue;
+			}
+
+			return new Book(
+				title: $title,
+				sourceMessage: 'bookplus-source-openlibrary',
+				sourceUrl: Book::httpsUrl( $record['url'] ?? null, [ 'openlibrary.org' ] )
+					?: "https://openlibrary.org/isbn/$isbn",
+				authors: self::names( $record['authors'] ?? null ),
+				publisher: self::names( $record['publishers'] ?? null ),
+				published: Book::text( $record['publish_date'] ?? null ),
+				pages: Book::text( $record['number_of_pages'] ?? null ),
+				coverUrl: Book::httpsUrl(
+					$record['cover']['medium'] ?? $record['cover']['small'] ?? null,
+					[ 'covers.openlibrary.org' ]
+				)
+			);
+		}
+		return null;
+	}
+
+	private static function names( mixed $entries ): string {
+		$names = [];
+		foreach ( (array)$entries as $entry ) {
+			$name = Book::text( $entry['name'] ?? null );
+			if ( $name !== '' ) {
+				$names[] = $name;
+			}
+		}
+		return implode( ', ', $names );
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"name": "mediawiki/book-plus",
+	"description": "Shows ISBN metadata on MediaWiki's book sources page.",
+	"type": "mediawiki-extension",
+	"require-dev": {
+		"guzzlehttp/guzzle": "^7.9",
+		"mediawiki/mediawiki-codesniffer": "^52.0",
+		"phpunit/phpunit": "^10.5"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"MediaWiki\\Extension\\BookPlus\\": "includes/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint": "phpcs -p",
+		"format": "phpcbf",
+		"test": "phpunit --bootstrap vendor/autoload.php tests/phpunit/unit"
+	}
+}

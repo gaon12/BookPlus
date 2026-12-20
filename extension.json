@@ -1,0 +1,34 @@
+{
+	"name": "BookPlus",
+	"version": "0.1.0",
+	"descriptionmsg": "bookplus-desc",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\BookPlus\\": "includes/"
+	},
+	"MessagesDirs": {
+		"BookPlus": [ "i18n" ]
+	},
+	"ServiceWiringFiles": [ "includes/ServiceWiring.php" ],
+	"HookHandlers": {
+		"bookPlus": {
+			"class": "MediaWiki\\Extension\\BookPlus\\BookInformationHandler",
+			"services": [ "BookPlus.BookLookup" ]
+		}
+	},
+	"Hooks": {
+		"BookInformation": "bookPlus"
+	},
+	"ResourceModules": {
+		"ext.bookPlus.styles": {
+			"styles": [ "book.css" ]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "resources"
+	},
+	"manifest_version": 2
+}

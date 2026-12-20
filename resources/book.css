@@ -1,0 +1,40 @@
+.bookplus {
+	margin-block: 1.25em;
+}
+
+.bookplus-card {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1rem;
+	padding: 1rem;
+	border: 1px solid var( --border-color-subtle, #a2a9b1 );
+	border-radius: 4px;
+}
+
+.bookplus-cover {
+	width: 7.5rem;
+	max-width: 100%;
+	height: auto;
+}
+
+.bookplus-info {
+	flex: 1 1 16rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.bookplus-info h3 {
+	margin-top: 0;
+	padding-top: 0;
+}
+
+.bookplus-details {
+	display: grid;
+	grid-template-columns: fit-content( 40% ) minmax( 0, 1fr );
+	gap: 0.25em 1em;
+}
+
+.bookplus-details dd {
+	margin: 0;
+}

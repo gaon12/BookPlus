@@ -1,0 +1,12 @@
+{
+	"@metadata": {},
+	"bookplus-desc": "Shows book details on Special:BookSources.",
+	"bookplus-heading": "Book details",
+	"bookplus-authors": "Authors",
+	"bookplus-publisher": "Publisher",
+	"bookplus-published": "Publication date",
+	"bookplus-pages": "Pages",
+	"bookplus-isbn": "ISBN",
+	"bookplus-unavailable": "Book details are unavailable for this ISBN. You can still look for the book using the links below.",
+	"bookplus-source-openlibrary": "View this book in Open Library"
+}
