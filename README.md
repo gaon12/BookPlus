@@ -18,6 +18,8 @@ The book card and the unavailable message use [Codex](https://www.mediawiki.org/
 
 BookPlus tries the catalog configured for the longest matching ISBN-13 prefix, then the worldwide providers in order. It stops at the first exact edition and displays the fields supplied by that catalog. Registration groups can cover several countries, so prefix mappings set a lookup preference.
 
+If the matched record has no cover and Open Library is enabled in `$wgBookPlusWorldwideProviders`, BookPlus checks Open Library for a cover for the same ISBN. The card links to the cover source separately from the original record. If no cover is available, the card shows a book icon. Covers and icons appear on both desktop and mobile skins.
+
 | Catalog | Provider ID | Default ISBN prefixes | API key |
 | --- | --- | --- | --- |
 | National Library of Korea | `nlk` | `97889`, `97911` | Required |

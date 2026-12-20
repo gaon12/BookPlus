@@ -2,7 +2,7 @@
 
 namespace MediaWiki\Extension\BookPlus;
 
-/** Display fields shared by all providers. Keep each result from a single edition and source. */
+/** Display fields for one edition, with an optional cover from a second source. */
 final class Book {
 	public function __construct(
 		public readonly string $title,
@@ -17,7 +17,16 @@ final class Book {
 		public readonly string $attributionImageUrl = '',
 		public readonly string $attributionMessage = '',
 		public readonly string $publishedMessage = 'bookplus-published',
+		public readonly string $coverSourceUrl = '',
 	) {
+	}
+
+	/** Use a cover from another provider without changing the bibliographic record. */
+	public function withCoverFrom( Book $coverBook ): self {
+		return new self( ...array_replace( get_object_vars( $this ), [
+			'coverUrl' => $coverBook->coverUrl,
+			'coverSourceUrl' => $coverBook->sourceUrl,
+		] ) );
 	}
 
 	public static function text( mixed $value ): string {

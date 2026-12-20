@@ -36,13 +36,18 @@ final class BookInformationHandler implements BookInformationHook {
 
 	private function renderBook( OutputPage $output, Book $book, string $isbn ): string {
 		$heading = Html::element( 'h2', [], $output->msg( 'bookplus-heading' )->text() );
-		$cover = $book->coverUrl === '' ? '' : Html::element( 'img', [
-			'class' => 'bookplus-cover',
-			'src' => $book->coverUrl,
-			'alt' => '',
-			'loading' => 'lazy',
-			'referrerpolicy' => 'no-referrer',
-		] );
+		$cover = $book->coverUrl === ''
+			? Html::element( 'span', [
+				'class' => 'bookplus-cover bookplus-cover--placeholder',
+				'aria-hidden' => 'true',
+			] )
+			: Html::element( 'img', [
+				'class' => 'bookplus-cover',
+				'src' => $book->coverUrl,
+				'alt' => '',
+				'loading' => 'lazy',
+				'referrerpolicy' => 'no-referrer',
+			] );
 		$details = '';
 		foreach ( [
 			'bookplus-authors' => $book->authors,
@@ -66,6 +71,13 @@ final class BookInformationHandler implements BookInformationHook {
 			'href' => $book->sourceUrl,
 			'rel' => 'noreferrer',
 		], $output->msg( $book->sourceMessage )->text() );
+		if ( $book->coverSourceUrl !== '' ) {
+			$source .= Html::element( 'a', [
+				'class' => 'external',
+				'href' => $book->coverSourceUrl,
+				'rel' => 'noreferrer',
+			], $output->msg( 'bookplus-cover-source' )->text() );
+		}
 		$attribution = $book->attributionImageUrl === '' ? '' : Html::element( 'img', [
 			'class' => 'bookplus-attribution',
 			'src' => $book->attributionImageUrl,

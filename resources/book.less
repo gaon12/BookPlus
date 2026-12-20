@@ -10,10 +10,23 @@
 	}
 
 	.bookplus-cover {
+		display: block;
 		inline-size: clamp( 4rem, 18vw, 7rem );
 		max-inline-size: 100%;
 		block-size: auto;
 		border-radius: @border-radius-base;
+	}
+
+	.bookplus-cover--placeholder {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 2 / 3;
+		background-color: @background-color-neutral-subtle;
+
+		&::before {
+			.cdx-mixin-css-icon( @cdx-icon-book, @color-subtle );
+			content: '';
+		}
 	}
 
 	.cdx-card__text {
@@ -48,7 +61,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: @spacing-50;
+		gap: @spacing-50 @spacing-100;
 		margin: @spacing-75 0 0;
 	}
 }

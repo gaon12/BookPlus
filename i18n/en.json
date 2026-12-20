@@ -8,6 +8,7 @@
 	"bookplus-expected-publication": "Expected publication date",
 	"bookplus-pages": "Pages",
 	"bookplus-isbn": "ISBN",
+	"bookplus-cover-source": "Cover source",
 	"bookplus-unavailable": "Book details are unavailable for this ISBN. You can still look for the book using the links below.",
 	"bookplus-source-openlibrary": "View this book in Open Library",
 	"bookplus-source-googlebooks": "View this book on Google Books",

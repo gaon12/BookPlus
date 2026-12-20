@@ -56,9 +56,10 @@ return [
 			$countryLookups,
 			$config->get( 'BookPlusDefaultCountry' )
 		);
-		return new BookLookup( [
-			$countryProvider,
-			...$selectProviders( $config->get( 'BookPlusWorldwideProviders' ) ),
-		] );
+		$worldwideIds = $config->get( 'BookPlusWorldwideProviders' );
+		return new BookLookup(
+			[ $countryProvider, ...$selectProviders( $worldwideIds ) ],
+			in_array( 'open-library', $worldwideIds, true ) ? $providers['open-library'] : null
+		);
 	},
 ];

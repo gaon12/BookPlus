@@ -8,6 +8,7 @@
 	"bookplus-expected-publication": "Label for the expected publication date supplied by an ISBN registration agency.",
 	"bookplus-pages": "Label for the number of pages in this edition.",
 	"bookplus-isbn": "Label for the edition's International Standard Book Number.",
+	"bookplus-cover-source": "Link to the catalog that supplied the cover image when the metadata came from a different catalog.",
 	"bookplus-unavailable": "Message displayed when no provider returns book details. The links below are the wiki's standard book source links.",
 	"bookplus-source-openlibrary": "Link to the book edition on Open Library.",
 	"bookplus-source-googlebooks": "Link to the book edition on Google Books.",
