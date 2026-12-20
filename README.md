@@ -78,7 +78,7 @@ Google Books results link to the edition on Google Books and display its attribu
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the Japanese, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
+Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the Japanese, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 

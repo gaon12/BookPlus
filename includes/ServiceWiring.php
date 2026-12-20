@@ -14,9 +14,9 @@ return [
 	'BookPlus.BookLookup' => static function ( MediaWikiServices $services ): BookLookup {
 		$http = $services->getHttpRequestFactory();
 		$client = new CatalogClient( $http->createGuzzleClient( [
-			'timeout' => 2,
+			'timeout' => 3,
 			'connect_timeout' => 1,
-			'read_timeout' => 1,
+			'read_timeout' => 2,
 			'headers' => [ 'User-Agent' => 'BookPlus ' . $http->getUserAgent() ],
 		] ) );
 		$cache = $services->getMainWANObjectCache();
