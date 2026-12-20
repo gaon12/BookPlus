@@ -57,9 +57,15 @@ final class BookInformationHandler implements BookInformationHook {
 			'href' => $book->sourceUrl,
 			'rel' => 'noreferrer',
 		], $output->msg( $book->sourceMessage )->text() );
+		$attribution = $book->attributionImageUrl === '' ? '' : Html::element( 'img', [
+			'class' => 'bookplus-attribution',
+			'src' => $book->attributionImageUrl,
+			'alt' => $output->msg( $book->attributionMessage )->text(),
+			'referrerpolicy' => 'no-referrer',
+		] );
 
 		$info = Html::element( 'h3', [], $book->title ) . $details . $description
-			. Html::rawElement( 'p', [], $source );
+			. Html::rawElement( 'p', [], $source . $attribution );
 		$card = $cover . Html::rawElement( 'div', [ 'class' => 'bookplus-info' ], $info );
 		return Html::rawElement(
 			'section',

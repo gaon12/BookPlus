@@ -38,3 +38,8 @@
 .bookplus-details dd {
 	margin: 0;
 }
+
+.bookplus-attribution {
+	margin-inline-start: 0.75rem;
+	vertical-align: middle;
+}

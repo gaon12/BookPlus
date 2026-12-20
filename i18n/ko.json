@@ -8,5 +8,7 @@
 	"bookplus-pages": "쪽수",
 	"bookplus-isbn": "ISBN",
 	"bookplus-unavailable": "이 ISBN의 도서 정보를 가져오지 못했습니다. 아래 링크에서 책을 찾아볼 수 있습니다.",
-	"bookplus-source-openlibrary": "Open Library에서 이 책 보기"
+	"bookplus-source-openlibrary": "Open Library에서 이 책 보기",
+	"bookplus-source-googlebooks": "Google Books에서 이 책 보기",
+	"bookplus-attribution-googlebooks": "Google 제공"
 }

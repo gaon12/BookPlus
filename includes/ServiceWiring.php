@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\BookPlus;
 
+use MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenLibraryProvider;
 use MediaWiki\MediaWikiServices;
 
@@ -16,8 +17,12 @@ return [
 		] ) );
 		$cache = $services->getMainWANObjectCache();
 
-		return new BookLookup( [
-			new CachedBookProvider( $cache, 'open-library', new OpenLibraryProvider( $client ) ),
-		] );
+		$providers = [];
+		$googleKey = trim( $services->getMainConfig()->get( 'BookPlusGoogleBooksApiKey' ) );
+		if ( $googleKey !== '' ) {
+			$providers[] = new GoogleBooksProvider( $client, $googleKey );
+		}
+		$providers[] = new CachedBookProvider( $cache, 'open-library', new OpenLibraryProvider( $client ) );
+		return new BookLookup( $providers );
 	},
 ];

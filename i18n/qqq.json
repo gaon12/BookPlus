@@ -8,5 +8,7 @@
 	"bookplus-pages": "Label for the number of pages in this edition.",
 	"bookplus-isbn": "Label for the edition's International Standard Book Number.",
 	"bookplus-unavailable": "Message displayed when no provider returns book details. The links below are the wiki's standard book source links.",
-	"bookplus-source-openlibrary": "Link to the book edition on Open Library."
+	"bookplus-source-openlibrary": "Link to the book edition on Open Library.",
+	"bookplus-source-googlebooks": "Link to the book edition on Google Books.",
+	"bookplus-attribution-googlebooks": "Alternative text for the Powered by Google badge shown next to a Google Books result."
 }

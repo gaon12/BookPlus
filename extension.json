@@ -12,6 +12,12 @@
 	"MessagesDirs": {
 		"BookPlus": [ "i18n" ]
 	},
+	"config": {
+		"BookPlusGoogleBooksApiKey": {
+			"value": "",
+			"description": "Server-side key for the Google Books API. An empty value disables the provider."
+		}
+	},
 	"ServiceWiringFiles": [ "includes/ServiceWiring.php" ],
 	"HookHandlers": {
 		"bookPlus": {

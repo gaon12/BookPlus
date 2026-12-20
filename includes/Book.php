@@ -14,11 +14,19 @@ final class Book {
 		public readonly string $pages = '',
 		public readonly string $description = '',
 		public readonly string $coverUrl = '',
+		public readonly string $attributionImageUrl = '',
+		public readonly string $attributionMessage = '',
 	) {
 	}
 
 	public static function text( mixed $value ): string {
 		return is_string( $value ) || is_int( $value ) ? trim( (string)$value ) : '';
+	}
+
+	/** Convert a description with HTML markup to text for escaped rendering. */
+	public static function description( mixed $value ): string {
+		$text = preg_replace( '#<br\s*/?>|</p>#i', ' ', self::text( $value ) );
+		return trim( html_entity_decode( strip_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 	}
 
 	/** Accept only known provider hosts and upgrade their legacy HTTP links. */
