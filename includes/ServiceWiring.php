@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\BookPlus;
 
 use MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider;
+use MediaWiki\Extension\BookPlus\Provider\NationalLibraryOfKoreaProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenLibraryProvider;
 use MediaWiki\MediaWikiServices;
 
@@ -16,9 +17,14 @@ return [
 			'headers' => [ 'User-Agent' => 'BookPlus ' . $http->getUserAgent() ],
 		] ) );
 		$cache = $services->getMainWANObjectCache();
+		$config = $services->getMainConfig();
 
 		$providers = [];
-		$googleKey = trim( $services->getMainConfig()->get( 'BookPlusGoogleBooksApiKey' ) );
+		$nationalLibraryKey = trim( $config->get( 'BookPlusNationalLibraryOfKoreaApiKey' ) );
+		if ( $nationalLibraryKey !== '' ) {
+			$providers[] = new NationalLibraryOfKoreaProvider( $client, $nationalLibraryKey );
+		}
+		$googleKey = trim( $config->get( 'BookPlusGoogleBooksApiKey' ) );
 		if ( $googleKey !== '' ) {
 			$providers[] = new GoogleBooksProvider( $client, $googleKey );
 		}

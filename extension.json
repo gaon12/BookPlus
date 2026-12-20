@@ -16,6 +16,10 @@
 		"BookPlusGoogleBooksApiKey": {
 			"value": "",
 			"description": "Server-side key for the Google Books API. An empty value disables the provider."
+		},
+		"BookPlusNationalLibraryOfKoreaApiKey": {
+			"value": "",
+			"description": "Server-side key for the National Library of Korea ISBN API. An empty value disables the provider."
 		}
 	},
 	"ServiceWiringFiles": [ "includes/ServiceWiring.php" ],

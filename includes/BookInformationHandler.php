@@ -41,7 +41,7 @@ final class BookInformationHandler implements BookInformationHook {
 		foreach ( [
 			'bookplus-authors' => $book->authors,
 			'bookplus-publisher' => $book->publisher,
-			'bookplus-published' => $book->published,
+			$book->publishedMessage => $book->published,
 			'bookplus-pages' => $book->pages,
 			'bookplus-isbn' => $isbn,
 		] as $label => $value ) {

@@ -14,6 +14,18 @@ Open `Special:BookSources/9780980200447` to try an ISBN. The extension uses Medi
 
 ## Providers
 
+BookPlus tries the National Library of Korea for Korean ISBNs first. It then tries Google Books and Open Library in that order. It stops at the first exact edition and keeps all displayed fields from that source.
+
+### National Library of Korea
+
+Get a key for the [National Library of Korea ISBN metadata API](https://www.nl.go.kr/NL/contents/N31101030500.do). Set the key in `LocalSettings.php`.
+
+```php
+$wgBookPlusNationalLibraryOfKoreaApiKey = getenv( 'BOOKPLUS_NLK_API_KEY' ) ?: '';
+```
+
+When enabled, this provider looks up ISBNs in the Korean registration groups `978-89` and `979-11`. The page labels the date supplied by the library as the expected publication date. Try `Special:BookSources/9791195866786` with a configured key.
+
 ### Google Books
 
 To use [Google Books](https://developers.google.com/books/docs/v1/using), enable the Books API in your Google Cloud project and set its API key in `LocalSettings.php`. Read the key from an environment variable to keep it out of source control.
@@ -22,13 +34,13 @@ To use [Google Books](https://developers.google.com/books/docs/v1/using), enable
 $wgBookPlusGoogleBooksApiKey = getenv( 'BOOKPLUS_GOOGLE_BOOKS_API_KEY' ) ?: '';
 ```
 
-With a key configured, BookPlus tries Google Books first and uses Open Library if the edition is missing or the API is unavailable. Google Books results link to the edition on Google Books and display its attribution graphic. BookPlus does not put Google Books responses in its shared cache.
+Google Books results link to the edition on Google Books and display its attribution graphic. Open Library can supply a result if the edition is missing or Google Books is unavailable.
 
 ### Open Library
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. The reader's browser loads any cover and attribution image from the provider without a referrer. Providers with shared caching store a match for one day, a miss for 15 minutes, or an upstream failure for one minute.
+Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 

@@ -16,6 +16,7 @@ final class Book {
 		public readonly string $coverUrl = '',
 		public readonly string $attributionImageUrl = '',
 		public readonly string $attributionMessage = '',
+		public readonly string $publishedMessage = 'bookplus-published',
 	) {
 	}
 
