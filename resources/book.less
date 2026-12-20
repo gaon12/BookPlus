@@ -1,0 +1,54 @@
+@import 'mediawiki.skin.variables.less';
+
+.bookplus {
+	margin-block: @spacing-125;
+
+	.bookplus-card {
+		flex-wrap: wrap;
+		gap: @spacing-100;
+		padding: @spacing-100;
+	}
+
+	.bookplus-cover {
+		inline-size: clamp( 4rem, 18vw, 7rem );
+		max-inline-size: 100%;
+		block-size: auto;
+		border-radius: @border-radius-base;
+	}
+
+	.cdx-card__text {
+		flex: 1 1 10rem;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.cdx-card__text__title {
+		margin: 0;
+		padding: 0;
+		font-size: @font-size-large;
+	}
+
+	.bookplus-details {
+		display: grid;
+		grid-template-columns: fit-content( 45% ) minmax( 0, 1fr );
+		gap: @spacing-25 @spacing-100;
+		margin: @spacing-75 0 0;
+	}
+
+	.bookplus-details dt {
+		color: @color-subtle;
+	}
+
+	.bookplus-details dd {
+		margin: 0;
+		text-align: match-parent;
+	}
+
+	.bookplus-source {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: @spacing-50;
+		margin: @spacing-75 0 0;
+	}
+}

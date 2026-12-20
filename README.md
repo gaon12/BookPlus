@@ -12,6 +12,8 @@ wfLoadExtension( 'BookPlus' );
 
 Open `Special:BookSources/9780980200447` to try an ISBN. The extension uses MediaWiki's [BookInformation hook](https://www.mediawiki.org/wiki/Manual:Hooks/BookInformation). It needs no database updates.
 
+The book card and the unavailable message use [Codex](https://www.mediawiki.org/wiki/Codex) components through ResourceLoader. On a skin with light, dark, and automatic settings, BookPlus follows the selected appearance. The interface is available in English, Korean, Japanese, French, and German. MediaWiki selects the translation, and missing translations use its normal fallback. Titles and other metadata stay in the language supplied by the catalog.
+
 ## Providers
 
 BookPlus tries the catalog configured for the longest matching ISBN-13 prefix, then the worldwide providers in order. It stops at the first exact edition and displays the fields supplied by that catalog. Registration groups can cover several countries, so prefix mappings set a lookup preference.

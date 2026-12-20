@@ -1,0 +1,19 @@
+{
+	"@metadata": {},
+	"bookplus-desc": "特別:文献資料に書誌情報を表示します。",
+	"bookplus-heading": "書誌情報",
+	"bookplus-authors": "著者",
+	"bookplus-publisher": "出版社",
+	"bookplus-published": "出版日",
+	"bookplus-expected-publication": "出版予定日",
+	"bookplus-pages": "ページ数",
+	"bookplus-isbn": "ISBN",
+	"bookplus-unavailable": "このISBNの書誌情報を取得できませんでした。下のリンクから書籍を探せます。",
+	"bookplus-source-openlibrary": "Open Libraryでこの本を見る",
+	"bookplus-source-googlebooks": "Google Booksでこの本を見る",
+	"bookplus-attribution-googlebooks": "Powered by Google",
+	"bookplus-source-nlk": "韓国国立中央図書館でこの本を見る",
+	"bookplus-source-ndl": "国立国会図書館サーチでこの本を見る",
+	"bookplus-source-bnf": "フランス国立図書館でこの本を見る",
+	"bookplus-source-dnb": "ドイツ国立図書館でこの本を見る"
+}

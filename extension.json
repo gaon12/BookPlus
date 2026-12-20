@@ -62,7 +62,10 @@
 	},
 	"ResourceModules": {
 		"ext.bookPlus.styles": {
-			"styles": [ "book.css" ]
+			"class": "MediaWiki\\ResourceLoader\\CodexModule",
+			"codexComponents": [ "CdxCard", "CdxMessage" ],
+			"codexStyleOnly": true,
+			"styles": [ "book.less" ]
 		}
 	},
 	"ResourceFileModulePaths": {

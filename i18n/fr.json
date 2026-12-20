@@ -1,0 +1,19 @@
+{
+	"@metadata": {},
+	"bookplus-desc": "Affiche les informations sur les livres dans la page spéciale Sources de livres.",
+	"bookplus-heading": "Informations bibliographiques",
+	"bookplus-authors": "Auteur(s)",
+	"bookplus-publisher": "Éditeur",
+	"bookplus-published": "Date de publication",
+	"bookplus-expected-publication": "Date de publication prévue",
+	"bookplus-pages": "Nombre de pages",
+	"bookplus-isbn": "ISBN",
+	"bookplus-unavailable": "Les informations bibliographiques sont indisponibles pour cet ISBN. Vous pouvez chercher le livre à l’aide des liens ci-dessous.",
+	"bookplus-source-openlibrary": "Voir ce livre dans Open Library",
+	"bookplus-source-googlebooks": "Voir ce livre dans Google Livres",
+	"bookplus-attribution-googlebooks": "Fourni par Google",
+	"bookplus-source-nlk": "Voir ce livre à la Bibliothèque nationale de Corée",
+	"bookplus-source-ndl": "Voir ce livre dans le catalogue de la Bibliothèque nationale de la Diète",
+	"bookplus-source-bnf": "Voir ce livre à la Bibliothèque nationale de France",
+	"bookplus-source-dnb": "Voir ce livre à la Bibliothèque nationale allemande"
+}

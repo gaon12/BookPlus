@@ -1,0 +1,19 @@
+{
+	"@metadata": {},
+	"bookplus-desc": "Zeigt Buchdaten auf der Spezialseite ISBN-Suche an.",
+	"bookplus-heading": "Buchinformationen",
+	"bookplus-authors": "Verfasser",
+	"bookplus-publisher": "Verlag",
+	"bookplus-published": "Erscheinungsdatum",
+	"bookplus-expected-publication": "Voraussichtliches Erscheinungsdatum",
+	"bookplus-pages": "Seitenzahl",
+	"bookplus-isbn": "ISBN",
+	"bookplus-unavailable": "Für diese ISBN sind keine Buchdaten verfügbar. Du kannst das Buch über die Links unten suchen.",
+	"bookplus-source-openlibrary": "Dieses Buch in Open Library ansehen",
+	"bookplus-source-googlebooks": "Dieses Buch in Google Books ansehen",
+	"bookplus-attribution-googlebooks": "Bereitgestellt von Google",
+	"bookplus-source-nlk": "Dieses Buch in der Koreanischen Nationalbibliothek ansehen",
+	"bookplus-source-ndl": "Dieses Buch in NDL Search ansehen",
+	"bookplus-source-bnf": "Dieses Buch in der Französischen Nationalbibliothek ansehen",
+	"bookplus-source-dnb": "Dieses Buch in der Deutschen Nationalbibliothek ansehen"
+}

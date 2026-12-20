@@ -18,13 +18,19 @@ final class BookInformationHandler implements BookInformationHook {
 			return;
 		}
 
+		$output->addModuleStyles( 'ext.bookPlus.styles' );
 		$book = $this->lookup->findBook( $canonicalIsbn );
 		if ( $book === null ) {
-			$output->addHTML( Html::element( 'p', [], $output->msg( 'bookplus-unavailable' )->text() ) );
+			$icon = Html::element( 'span', [ 'class' => 'cdx-message__icon', 'aria-hidden' => 'true' ] );
+			$message = Html::element(
+				'div',
+				[ 'class' => 'cdx-message__content' ],
+				$output->msg( 'bookplus-unavailable' )->text()
+			);
+			$output->addHTML( Html::rawElement( 'div', [ 'class' => 'bookplus cdx-message' ], $icon . $message ) );
 			return;
 		}
 
-		$output->addModuleStyles( 'ext.bookPlus.styles' );
 		$output->addHTML( $this->renderBook( $output, $book, $canonicalIsbn ) );
 	}
 
@@ -47,11 +53,14 @@ final class BookInformationHandler implements BookInformationHook {
 		] as $label => $value ) {
 			if ( $value !== '' ) {
 				$details .= Html::element( 'dt', [], $output->msg( $label )->text() )
-					. Html::element( 'dd', [], $value );
+					. Html::element( 'dd', [ 'dir' => $label === 'bookplus-isbn' ? 'ltr' : 'auto' ], $value );
 			}
 		}
 		$details = Html::rawElement( 'dl', [ 'class' => 'bookplus-details' ], $details );
-		$description = $book->description === '' ? '' : Html::element( 'p', [], $book->description );
+		$description = $book->description === '' ? '' : Html::element( 'p', [
+			'class' => 'cdx-card__text__description',
+			'dir' => 'auto',
+		], $book->description );
 		$source = Html::element( 'a', [
 			'class' => 'external',
 			'href' => $book->sourceUrl,
@@ -64,13 +73,14 @@ final class BookInformationHandler implements BookInformationHook {
 			'referrerpolicy' => 'no-referrer',
 		] );
 
-		$info = Html::element( 'h3', [], $book->title ) . $details . $description
-			. Html::rawElement( 'p', [], $source . $attribution );
-		$card = $cover . Html::rawElement( 'div', [ 'class' => 'bookplus-info' ], $info );
+		$title = Html::element( 'h3', [ 'class' => 'cdx-card__text__title', 'dir' => 'auto' ], $book->title );
+		$info = $title . $details . $description
+			. Html::rawElement( 'p', [ 'class' => 'bookplus-source' ], $source . $attribution );
+		$card = $cover . Html::rawElement( 'div', [ 'class' => 'cdx-card__text' ], $info );
 		return Html::rawElement(
 			'section',
 			[ 'class' => 'bookplus' ],
-			$heading . Html::rawElement( 'div', [ 'class' => 'bookplus-card' ], $card )
+			$heading . Html::rawElement( 'div', [ 'class' => 'cdx-card bookplus-card' ], $card )
 		);
 	}
 }
