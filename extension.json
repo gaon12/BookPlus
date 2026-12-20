@@ -2,6 +2,7 @@
 	"name": "BookPlus",
 	"version": "0.1.0",
 	"descriptionmsg": "bookplus-desc",
+	"license-name": "MIT",
 	"type": "other",
 	"requires": {
 		"MediaWiki": ">= 1.43.0"

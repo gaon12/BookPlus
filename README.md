@@ -93,3 +93,7 @@ Lookups run on the server. The API receives the normalized ISBN, the server's HT
 ## Development
 
 Run `composer install` to install the development tools. Run `composer format` to apply the PHP coding style and `composer lint` to check it. Run `composer test` for the BookPlus unit tests, which use mock HTTP responses and need no wiki database or API keys.
+
+## License
+
+BookPlus is released under the [MIT License](LICENSE).

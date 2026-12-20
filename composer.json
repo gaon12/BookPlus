@@ -2,6 +2,7 @@
 	"name": "mediawiki/book-plus",
 	"description": "Shows ISBN metadata on MediaWiki's book sources page.",
 	"type": "mediawiki-extension",
+	"license": "MIT",
 	"require-dev": {
 		"guzzlehttp/guzzle": "^7.9",
 		"mediawiki/mediawiki-codesniffer": "^52.0",
