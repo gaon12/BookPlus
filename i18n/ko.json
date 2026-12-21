@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "한모토닷컴에서 보기 (openBD)",
 	"bookplus-source-ndl": "일본 국립국회도서관에서 이 책 보기",
 	"bookplus-source-bnf": "프랑스 국립도서관에서 이 책 보기",
-	"bookplus-source-dnb": "독일 국립도서관에서 이 책 보기"
+	"bookplus-source-dnb": "독일 국립도서관에서 이 책 보기",
+	"apihelp-bookplus-summary": "ISBN으로 책을 조회합니다.",
+	"apihelp-bookplus-param-isbn": "조회할 판본의 ISBN-10 또는 ISBN-13입니다.",
+	"apihelp-bookplus-param-covercontinue": "누락된 표지를 조회할 때 첫 응답에서 받은 임시 값입니다.",
+	"bookplus-invalid-isbn": "올바른 ISBN을 입력하세요.",
+	"bookplus-invalid-continuation": "표지 요청이 잘못되었거나 만료되었습니다."
 }

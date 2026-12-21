@@ -65,3 +65,52 @@
 		margin: @spacing-75 0 0;
 	}
 }
+
+.client-nojs .bookplus-loading {
+	display: none;
+}
+
+.bookplus {
+	.bookplus-skeleton {
+		display: block;
+		background-color: @background-color-neutral;
+		border-radius: @border-radius-base;
+	}
+
+	.bookplus-cover.bookplus-skeleton {
+		aspect-ratio: 2 / 3;
+		align-self: flex-start;
+	}
+
+	.bookplus-line {
+		inline-size: 55%;
+		block-size: 0.85em;
+		margin-block: 0 0.85em;
+
+		&:first-child {
+			inline-size: 75%;
+			block-size: 1.3em;
+			margin-bottom: 1.1em;
+		}
+
+		&:nth-child( 3 ) {
+			inline-size: 42%;
+		}
+	}
+}
+
+@media ( prefers-reduced-motion: no-preference ) {
+	.bookplus-skeleton {
+		animation: bookplus-pulse 1.4s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes bookplus-pulse {
+	from {
+		opacity: 0.45;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

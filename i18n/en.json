@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "View this book on Hanmoto (openBD)",
 	"bookplus-source-ndl": "View this book in NDL Search",
 	"bookplus-source-bnf": "View this book at the National Library of France",
-	"bookplus-source-dnb": "View this book at the German National Library"
+	"bookplus-source-dnb": "View this book at the German National Library",
+	"apihelp-bookplus-summary": "Look up a book by ISBN.",
+	"apihelp-bookplus-param-isbn": "ISBN-10 or ISBN-13 of the requested edition.",
+	"apihelp-bookplus-param-covercontinue": "Short-lived value from the first response to request a missing cover.",
+	"bookplus-invalid-isbn": "Enter a valid ISBN.",
+	"bookplus-invalid-continuation": "The cover request is invalid or has expired."
 }

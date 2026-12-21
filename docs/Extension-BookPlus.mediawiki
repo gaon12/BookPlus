@@ -28,6 +28,9 @@ wfLoadExtension( 'BookPlus' );
 
 No database update or API key is required for the default lookup.
 
+== Loading behavior ==
+The search form and links are available while the book card loads. With JavaScript enabled, the card displays the first matching book while any remaining cover search continues. With JavaScript disabled, readers can use the standard MediaWiki links without sending BookPlus queries.
+
 == Catalogs and covers ==
 BookPlus tries the longest matching ISBN prefix first, then worldwide catalogs, then the remaining countries. It keeps the first matching edition. If that record lacks a cover, it checks the remaining cover providers for the same ISBN within the original eight-second budget.
 

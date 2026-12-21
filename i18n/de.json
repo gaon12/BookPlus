@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "Dieses Buch bei Hanmoto ansehen (openBD)",
 	"bookplus-source-ndl": "Dieses Buch in NDL Search ansehen",
 	"bookplus-source-bnf": "Dieses Buch in der Französischen Nationalbibliothek ansehen",
-	"bookplus-source-dnb": "Dieses Buch in der Deutschen Nationalbibliothek ansehen"
+	"bookplus-source-dnb": "Dieses Buch in der Deutschen Nationalbibliothek ansehen",
+	"apihelp-bookplus-summary": "Ein Buch anhand der ISBN suchen.",
+	"apihelp-bookplus-param-isbn": "ISBN-10 oder ISBN-13 der gesuchten Ausgabe.",
+	"apihelp-bookplus-param-covercontinue": "Kurzzeitig gültiger Wert aus der ersten Antwort zum Abruf des fehlenden Buchcovers.",
+	"bookplus-invalid-isbn": "Bitte eine gültige ISBN eingeben.",
+	"bookplus-invalid-continuation": "Die Coveranfrage ist ungültig oder abgelaufen."
 }

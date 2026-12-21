@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "Voir ce livre sur Hanmoto (openBD)",
 	"bookplus-source-ndl": "Voir ce livre dans le catalogue de la Bibliothèque nationale de la Diète",
 	"bookplus-source-bnf": "Voir ce livre à la Bibliothèque nationale de France",
-	"bookplus-source-dnb": "Voir ce livre à la Bibliothèque nationale allemande"
+	"bookplus-source-dnb": "Voir ce livre à la Bibliothèque nationale allemande",
+	"apihelp-bookplus-summary": "Rechercher un livre par ISBN.",
+	"apihelp-bookplus-param-isbn": "ISBN-10 ou ISBN-13 de l’édition recherchée.",
+	"apihelp-bookplus-param-covercontinue": "Valeur temporaire de la première réponse pour demander une couverture manquante.",
+	"bookplus-invalid-isbn": "Saisissez un ISBN valide.",
+	"bookplus-invalid-continuation": "La demande de couverture est invalide ou a expiré."
 }

@@ -20,6 +20,14 @@ Check `Special:Version` for BookPlus, then open `Special:BookSources/97809802004
 
 The book card and the unavailable message use [Codex](https://www.mediawiki.org/wiki/Codex) components through ResourceLoader. On a skin with light, dark, and automatic settings, BookPlus follows the selected appearance. The interface is available in English, Korean, Japanese, French, and German. MediaWiki selects the translation, and missing translations use its normal fallback. Titles and other metadata stay in the language supplied by the catalog.
 
+## How the page loads
+
+![BookPlus loading the first matching edition](docs/screenshots/loading.png)
+
+The page renders its search form and standard source links without waiting for external catalogs. With JavaScript enabled, a loading skeleton marks the book card. The first matching record replaces the text placeholders immediately. Only the cover area continues loading if a separate cover lookup is needed. Reduced-motion preferences disable the pulse animation. With JavaScript disabled, the standard MediaWiki page remains usable and BookPlus makes no external requests.
+
+The ResourceLoader module calls the wiki’s read-only Action API with `action=bookplus&isbn=9780980200447&format=json&formatversion=2`. When the response includes `bookplus.covercontinue`, the client passes that value as `covercontinue` with the same ISBN. This signed value limits the second request to the remaining providers and expires at the original deadline. API keys stay on the wiki server. The eight-second budget covers catalog lookups, excluding browser image transfer and page rendering.
+
 ## Providers
 
 For each valid ISBN, BookPlus searches in this order.
@@ -118,7 +126,7 @@ Google Books results link to the edition on Google Books and display its attribu
 
 ### Privacy and caching
 
-Opening a valid ISBN page can send the normalized ISBN to multiple external catalogs, including for cover lookup. Requests originate from the wiki server and include its user agent and the relevant API key when required. BookPlus does not include the reader’s account name or cookies in catalog queries.
+An API lookup from a valid ISBN page can send the normalized ISBN to multiple external catalogs, including for cover lookup. Requests originate from the wiki server and include its user agent and the relevant API key when required. BookPlus does not include the reader’s account name or cookies in catalog queries.
 
 The reader’s browser requests covers and attribution graphics directly from external hosts. These hosts receive the reader’s IP address and browser request headers. The images use a no-referrer policy. Review the providers’ terms and disclose these requests in your wiki’s privacy notice. To restrict providers, remove their IDs from both settings lists.
 

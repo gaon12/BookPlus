@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "版元ドットコムでこの本を見る（openBD）",
 	"bookplus-source-ndl": "国立国会図書館サーチでこの本を見る",
 	"bookplus-source-bnf": "フランス国立図書館でこの本を見る",
-	"bookplus-source-dnb": "ドイツ国立図書館でこの本を見る"
+	"bookplus-source-dnb": "ドイツ国立図書館でこの本を見る",
+	"apihelp-bookplus-summary": "ISBNで書籍を検索します。",
+	"apihelp-bookplus-param-isbn": "検索する版のISBN-10またはISBN-13。",
+	"apihelp-bookplus-param-covercontinue": "表紙を取得するために最初の応答で返された一時的な値。",
+	"bookplus-invalid-isbn": "正しいISBNを入力してください。",
+	"bookplus-invalid-continuation": "表紙のリクエストが無効か、有効期限が切れています。"
 }

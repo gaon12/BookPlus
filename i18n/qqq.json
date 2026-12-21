@@ -18,5 +18,10 @@
 	"bookplus-source-openbd": "Link to the edition on Hanmoto, supplied by openBD.",
 	"bookplus-source-ndl": "Link to the edition in the Japanese National Diet Library catalog.",
 	"bookplus-source-bnf": "Link to the edition in the National Library of France catalog.",
-	"bookplus-source-dnb": "Link to the edition in the German National Library catalog."
+	"bookplus-source-dnb": "Link to the edition in the German National Library catalog.",
+	"apihelp-bookplus-summary": "Summary of the bookplus Action API module.",
+	"apihelp-bookplus-param-isbn": "API help for the ISBN parameter.",
+	"apihelp-bookplus-param-covercontinue": "API help for the second request to fetch a cover.",
+	"bookplus-invalid-isbn": "API error for an invalid ISBN or checksum.",
+	"bookplus-invalid-continuation": "API error when the signed cover continuation is invalid or expired."
 }

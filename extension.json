@@ -59,16 +59,44 @@
 		}
 	},
 	"ServiceWiringFiles": [ "includes/ServiceWiring.php" ],
+	"APIModules": {
+		"bookplus": {
+			"class": "MediaWiki\\Extension\\BookPlus\\ApiBookPlus",
+			"services": [ "BookPlus.BookLookup" ]
+		}
+	},
 	"HookHandlers": {
 		"bookPlus": {
-			"class": "MediaWiki\\Extension\\BookPlus\\BookInformationHandler",
-			"services": [ "BookPlus.BookLookup" ]
+			"class": "MediaWiki\\Extension\\BookPlus\\BookInformationHandler"
 		}
 	},
 	"Hooks": {
 		"BookInformation": "bookPlus"
 	},
 	"ResourceModules": {
+		"ext.bookPlus": {
+			"scripts": [ "book.js" ],
+			"dependencies": [ "mediawiki.api" ],
+			"messages": [
+				"bookplus-authors",
+				"bookplus-publisher",
+				"bookplus-published",
+				"bookplus-expected-publication",
+				"bookplus-pages",
+				"bookplus-isbn",
+				"bookplus-cover-source",
+				"bookplus-unavailable",
+				"bookplus-source-openlibrary",
+				"bookplus-source-googlebooks",
+				"bookplus-attribution-googlebooks",
+				"bookplus-source-nlk",
+				"bookplus-source-kakao",
+				"bookplus-source-openbd",
+				"bookplus-source-ndl",
+				"bookplus-source-bnf",
+				"bookplus-source-dnb"
+			]
+		},
 		"ext.bookPlus.styles": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [ "CdxCard", "CdxMessage" ],
