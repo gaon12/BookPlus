@@ -10,11 +10,13 @@ use GuzzleHttp\Psr7\Response;
 use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
 use MediaWiki\Extension\BookPlus\CatalogClient;
+use MediaWiki\Extension\BookPlus\Provider\KakaoBooksProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenBDProvider;
 use MediaWiki\Extension\BookPlus\ProviderUnavailable;
 use PHPUnit\Framework\TestCase;
 
 /**
+ * @covers \MediaWiki\Extension\BookPlus\Provider\KakaoBooksProvider
  * @covers \MediaWiki\Extension\BookPlus\Provider\OpenBDProvider
  * @covers \MediaWiki\Extension\BookPlus\CatalogClient
  * @covers \MediaWiki\Extension\BookPlus\BookLookup
@@ -27,6 +29,38 @@ final class AdditionalCatalogTest extends TestCase {
 		$stack = HandlerStack::create( new MockHandler( $queue ) );
 		$stack->push( Middleware::history( $this->history ) );
 		return new CatalogClient( new Client( [ 'handler' => $stack ] ) );
+	}
+
+	public function testKakaoSendsKeyOnlyInHeaderAndMatchesEdition(): void {
+		$isbn = '9788996991342';
+		$client = $this->client( [ 'documents' => [
+			[ 'isbn' => '9784101010014', 'title' => 'Wrong' ],
+			[
+				'isbn' => '8996991341 9788996991342',
+				'title' => '미움받을 용기',
+				'authors' => [ 'A', 'B' ],
+				'datetime' => '2014-11-17T00:00:00.000+09:00',
+				'contents' => '<b>Test</b>',
+				'thumbnail' => 'https://search1.kakaocdn.net/thumb/x',
+				'url' => 'https://search.daum.net.evil.test/',
+			],
+		] ], [ 'documents' => [] ] );
+		$book = ( new KakaoBooksProvider( $client, 'test-key' ) )->findBook( $isbn );
+		$this->assertSame( '미움받을 용기', $book->title );
+		$this->assertSame( 'A, B', $book->authors );
+		$this->assertSame( '2014-11-17', $book->published );
+		$this->assertSame( 'Test', $book->description );
+		$this->assertSame( 'https://search1.kakaocdn.net/thumb/x', $book->coverUrl );
+		$this->assertSame( "https://search.daum.net/search?w=book&q=$isbn", $book->sourceUrl );
+		$request = $this->history[0]['request'];
+		$this->assertSame( 'KakaoAK test-key', $request->getHeaderLine( 'Authorization' ) );
+		$this->assertSame(
+			"https://dapi.kakao.com/v3/search/book?target=isbn&query=$isbn",
+			(string)$request->getUri()
+		);
+		$this->assertFalse( $this->history[0]['options']['allow_redirects'] );
+		$this->assertNull( ( new OpenBDProvider( $client ) )->findBook( $isbn ) );
+		$this->assertFalse( $this->history[1]['request']->hasHeader( 'Authorization' ) );
 	}
 
 	public function testOpenBDMatchesOnlyTheRequestedEdition(): void {

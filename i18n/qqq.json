@@ -14,6 +14,7 @@
 	"bookplus-source-googlebooks": "Link to the book edition on Google Books.",
 	"bookplus-attribution-googlebooks": "Alternative text for the Powered by Google badge shown next to a Google Books result.",
 	"bookplus-source-nlk": "Link to the edition in the National Library of Korea ISBN catalog.",
+	"bookplus-source-kakao": "Link to the book on Daum, supplied by Kakao.",
 	"bookplus-source-openbd": "Link to the edition on Hanmoto, supplied by openBD.",
 	"bookplus-source-ndl": "Link to the edition in the Japanese National Diet Library catalog.",
 	"bookplus-source-bnf": "Link to the edition in the National Library of France catalog.",

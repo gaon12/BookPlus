@@ -4,6 +4,7 @@ namespace MediaWiki\Extension\BookPlus;
 
 use MediaWiki\Extension\BookPlus\Provider\CountryBookProvider;
 use MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider;
+use MediaWiki\Extension\BookPlus\Provider\KakaoBooksProvider;
 use MediaWiki\Extension\BookPlus\Provider\NationalDietLibraryProvider;
 use MediaWiki\Extension\BookPlus\Provider\NationalLibraryOfKoreaProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenBDProvider;
@@ -33,6 +34,10 @@ return [
 		$nationalLibraryKey = trim( $config->get( 'BookPlusNationalLibraryOfKoreaApiKey' ) );
 		if ( $nationalLibraryKey !== '' ) {
 			$providers['nlk'] = new NationalLibraryOfKoreaProvider( $client, $nationalLibraryKey );
+		}
+		$kakaoKey = trim( $config->get( 'BookPlusKakaoRestApiKey' ) );
+		if ( $kakaoKey !== '' ) {
+			$providers['kakao'] = new KakaoBooksProvider( $client, $kakaoKey );
 		}
 		$googleKey = trim( $config->get( 'BookPlusGoogleBooksApiKey' ) );
 		if ( $googleKey !== '' ) {

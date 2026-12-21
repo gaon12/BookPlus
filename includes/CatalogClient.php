@@ -21,8 +21,8 @@ final class CatalogClient {
 	}
 
 	/** @throws ProviderUnavailable */
-	public function getJson( string $endpoint, array $query ): array {
-		$content = $this->get( $endpoint, $query, 'application/json' );
+	public function getJson( string $endpoint, array $query, array $headers = [] ): array {
+		$content = $this->get( $endpoint, $query, 'application/json', $headers );
 		$payload = json_decode( $content, true, 64 );
 		if ( !is_array( $payload ) ) {
 			throw new ProviderUnavailable( 'The book provider returned invalid JSON.' );
@@ -42,7 +42,7 @@ final class CatalogClient {
 		return new DOMXPath( $document );
 	}
 
-	private function get( string $endpoint, array $query, string $accept ): string {
+	private function get( string $endpoint, array $query, string $accept, array $headers = [] ): string {
 		$options = [];
 		if ( $this->deadline !== null ) {
 			$remaining = ( $this->deadline - hrtime( true ) ) / 1e9;
@@ -58,7 +58,7 @@ final class CatalogClient {
 		try {
 			$response = $this->http->request( 'GET', $endpoint, $options + [
 				'query' => $query,
-				'headers' => [ 'Accept' => $accept ],
+				'headers' => [ 'Accept' => $accept ] + $headers,
 				'allow_redirects' => false,
 				'http_errors' => false,
 				'stream' => true,

@@ -31,6 +31,7 @@ If the matched record has no cover and Open Library is enabled in `$wgBookPlusWo
 | Catalog | Provider ID | Default ISBN prefixes | API key |
 | --- | --- | --- | --- |
 | National Library of Korea | `nlk` | `97889`, `97911` | Required |
+| [Kakao Book Search](https://developers.kakao.com/docs/ko/daum-search/dev-guide#search-book), Korea | `kakao` | `97889`, `97911` | Required |
 | [National Diet Library](https://ndlsearch.ndl.go.jp/en/help/api), Japan | `ndl` | `9784` | None |
 | [openBD](https://openbd.jp/), Japan | `openbd` | `9784` | None |
 | [National Library of France](https://api.bnf.fr/fr/api-sru-catalogue-general), France | `bnf` | `9782`, `97910` | None |
@@ -52,7 +53,7 @@ $wgBookPlusIsbnCountries = [
 	'97911' => 'KR',
 ];
 $wgBookPlusCountryProviders = [
-	'KR' => [ 'nlk' ],
+	'KR' => [ 'nlk', 'kakao' ],
 	'JP' => [ 'ndl', 'openbd' ],
 	'FR' => [ 'bnf' ],
 	'DE' => [ 'dnb' ],
@@ -81,6 +82,20 @@ Set `BOOKPLUS_NLK_API_KEY` in the environment of the PHP process serving the tes
 
 To check the integration on a test wiki, temporarily put `openbd` first in the `JP` list. Open `Special:BookSources/9784101010014` and look for *吾輩は猫である* with a link to Hanmoto. Restore your preferred order after testing.
 
+### Kakao Book Search
+
+BookPlus tries [Kakao Book Search](https://developers.kakao.com/docs/ko/daum-search/dev-guide#search-book) after the National Library of Korea for Korean ISBNs. If you override the country lists, add `kakao` to the `KR` list.
+
+1. In [Kakao Developers](https://developers.kakao.com/docs/ko/app-setting/app), select your app and open **앱 → 플랫폼 키 → REST API 키**. JavaScript and native app keys can cause HTTP 401 errors.
+2. Set `BOOKPLUS_KAKAO_REST_API_KEY` in the environment of the PHP process serving the wiki. Keep the key out of source control.
+3. Add the following line to `LocalSettings.php`. BookPlus skips Kakao when the key is empty.
+
+```php
+$wgBookPlusKakaoRestApiKey = getenv( 'BOOKPLUS_KAKAO_REST_API_KEY' ) ?: '';
+```
+
+On a test wiki, temporarily put `kakao` first in the `KR` list and open `Special:BookSources/9788996991342`. Check for *미움받을 용기*, its cover and the Daum source link. A different source means another provider supplied the record. Restore your preferred order after testing.
+
 ### Google Books
 
 To use [Google Books](https://developers.google.com/books/docs/v1/using), enable the Books API in your Google Cloud project and set its API key in `LocalSettings.php`. Read the key from an environment variable to keep it out of source control.
@@ -97,7 +112,7 @@ Google Books results link to the edition on Google Books and display its attribu
 
 ### Requests and caching
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. openBD, Google Books and National Library of Korea lookups run without shared caching.
+Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Kakao, openBD, Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 
