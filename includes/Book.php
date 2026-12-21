@@ -26,6 +26,8 @@ final class Book {
 		return new self( ...array_replace( get_object_vars( $this ), [
 			'coverUrl' => $coverBook->coverUrl,
 			'coverSourceUrl' => $coverBook->sourceUrl,
+			'attributionImageUrl' => $this->attributionImageUrl ?: $coverBook->attributionImageUrl,
+			'attributionMessage' => $this->attributionMessage ?: $coverBook->attributionMessage,
 		] ) );
 	}
 

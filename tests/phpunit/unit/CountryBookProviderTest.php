@@ -15,7 +15,9 @@ use PHPUnit\Framework\TestCase;
 final class CountryBookProviderTest extends TestCase {
 	public function testMostSpecificPrefixWinsAndStopsAfterAnExactMatch(): void {
 		$isbn = '9782070612758';
-		$expected = new Book( 'Le petit prince', 'source', 'https://example.test/' );
+		$expected = new Book(
+			'Le petit prince', 'source', 'https://example.test/', coverUrl: 'https://example.test/x'
+		);
 		$belgian = $this->createMock( BookProvider::class );
 		$belgian->expects( $this->never() )->method( 'findBook' );
 		$french = $this->createMock( BookProvider::class );

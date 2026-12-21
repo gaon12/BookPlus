@@ -30,7 +30,7 @@ final class BookCoverLookupTest extends TestCase {
 			'https://openlibrary.org/isbn/' . self::ISBN,
 			coverUrl: self::COVER_URL
 		);
-		$lookup = new BookLookup( [ $this->provider( $primary ) ], $this->provider( $cover ) );
+		$lookup = new BookLookup( [ $this->provider( $primary ), $this->provider( $cover ) ] );
 
 		$result = $lookup->findBook( self::ISBN );
 
@@ -51,7 +51,7 @@ final class BookCoverLookupTest extends TestCase {
 		);
 		$cover = $this->createMock( BookProvider::class );
 		$cover->expects( $this->never() )->method( 'findBook' );
-		$lookup = new BookLookup( [ $this->provider( $primary ) ], $cover );
+		$lookup = new BookLookup( [ $this->provider( $primary ), $cover ] );
 
 		$this->assertSame( $primary, $lookup->findBook( self::ISBN ) );
 	}
@@ -59,7 +59,7 @@ final class BookCoverLookupTest extends TestCase {
 	public function testDoesNotLookUpTheSameProviderTwiceWhenItsRecordHasNoCover(): void {
 		$primary = new Book( 'Le petit prince', 'bookplus-source-openlibrary', 'https://openlibrary.org/' );
 		$provider = $this->provider( $primary );
-		$lookup = new BookLookup( [ $provider ], $provider );
+		$lookup = new BookLookup( [ $provider ] );
 
 		$this->assertSame( $primary, $lookup->findBook( self::ISBN ) );
 	}
@@ -69,7 +69,7 @@ final class BookCoverLookupTest extends TestCase {
 		$cover = $this->createMock( BookProvider::class );
 		$cover->expects( $this->once() )->method( 'findBook' )->with( self::ISBN )
 			->willThrowException( new ProviderUnavailable() );
-		$lookup = new BookLookup( [ $this->provider( $primary ) ], $cover );
+		$lookup = new BookLookup( [ $this->provider( $primary ), $cover ] );
 
 		$this->assertSame( $primary, $lookup->findBook( self::ISBN ) );
 	}
@@ -78,8 +78,33 @@ final class BookCoverLookupTest extends TestCase {
 		$cover = $this->createMock( BookProvider::class );
 		$cover->expects( $this->once() )->method( 'findBook' )->willReturn( null );
 		$book = new Book( 'Test', 'source', 'https://example.test/' );
-		$lookup = new BookLookup( [ $cover, $this->provider( $book ) ], $cover );
+		$lookup = new BookLookup( [ $cover, $this->provider( $book ) ] );
 		$this->assertSame( $book, $lookup->findBook( self::ISBN ) );
+	}
+
+	public function testContinuesAfterMissingCoverAndErrorAndKeepsAttribution(): void {
+		$primary = new Book( 'Primary', 'source', 'https://example.test/' );
+		$empty = new Book( 'Other', 'source', 'https://example.test/other' );
+		$error = $this->createMock( BookProvider::class );
+		$error->expects( $this->once() )->method( 'findBook' )->with( self::ISBN )
+			->willThrowException( new ProviderUnavailable() );
+		$google = new Book(
+			'Translated', 'bookplus-source-googlebooks', 'https://books.google.com/books?id=x',
+			coverUrl: 'https://books.google.com/cover',
+			attributionImageUrl: 'https://books.google.com/googlebooks/images/poweredby.png',
+			attributionMessage: 'bookplus-attribution-googlebooks'
+		);
+		$last = $this->createMock( BookProvider::class );
+		$last->expects( $this->never() )->method( 'findBook' );
+		$lookup = new BookLookup( [
+			$this->provider( $primary ), $this->provider( $empty ), $error, $this->provider( $google ), $last,
+		] );
+		$result = $lookup->findBook( self::ISBN );
+		$this->assertSame( $primary->title, $result->title );
+		$this->assertSame( $google->coverUrl, $result->coverUrl );
+		$this->assertSame( $google->sourceUrl, $result->coverSourceUrl );
+		$this->assertSame( $google->attributionImageUrl, $result->attributionImageUrl );
+		$this->assertSame( $google->attributionMessage, $result->attributionMessage );
 	}
 
 	private function provider( Book $book ): BookProvider {

@@ -40,7 +40,7 @@ final class CountryBookProvider implements BookProvider {
 		foreach ( $this->byCountry as $providers ) {
 			$ordered += $providers;
 		}
-		$lookup = new BookLookup( array_values( $ordered ), $this->worldwide['open-library'] ?? null );
+		$lookup = new BookLookup( $ordered, [ 'ndl', 'bnf', 'dnb' ] );
 		$deadline = hrtime( true ) + self::LOOKUP_TIMEOUT_SECONDS * 1e9;
 		$this->client?->setDeadline( $deadline );
 		try {

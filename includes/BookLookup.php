@@ -3,45 +3,38 @@
 namespace MediaWiki\Extension\BookPlus;
 
 final class BookLookup {
-	/** @param list<BookProvider> $providers In priority order. */
+	/**
+	 * @param array<int|string,BookProvider> $providers In priority order
+	 * @param list<string> $metadataOnly Provider IDs that never return a cover
+	 */
 	public function __construct(
 		private readonly array $providers,
-		private readonly ?BookProvider $coverProvider = null,
+		private readonly array $metadataOnly = [],
 	) {
 	}
 
 	public function findBook( string $isbn, ?float $deadline = null ): ?Book {
-		$cover = $this->coverProvider;
-		foreach ( $this->providers as $provider ) {
+		$primary = null;
+		foreach ( $this->providers as $id => $provider ) {
 			if ( $deadline !== null && hrtime( true ) >= $deadline ) {
 				break;
 			}
-			if ( $provider === $cover ) {
-				$cover = null;
+			if ( $primary !== null && in_array( $id, $this->metadataOnly, true ) ) {
+				continue;
 			}
 			try {
 				$book = $provider->findBook( $isbn );
 			} catch ( ProviderUnavailable ) {
 				continue;
 			}
-			if ( $book !== null ) {
-				if ( $book->coverUrl !== '' || $cover === null ||
-					( $deadline !== null && hrtime( true ) >= $deadline )
-				) {
-					return $book;
-				}
-				return $this->addCover( $cover, $isbn, $book );
+			if ( $book === null ) {
+				continue;
 			}
+			if ( $book->coverUrl !== '' ) {
+				return $primary ? $primary->withCoverFrom( $book ) : $book;
+			}
+			$primary ??= $book;
 		}
-		return null;
-	}
-
-	private function addCover( BookProvider $provider, string $isbn, Book $book ): Book {
-		try {
-			$coverBook = $provider->findBook( $isbn );
-		} catch ( ProviderUnavailable ) {
-			return $book;
-		}
-		return $coverBook !== null && $coverBook->coverUrl !== '' ? $book->withCoverFrom( $coverBook ) : $book;
+		return $primary;
 	}
 }

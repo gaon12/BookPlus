@@ -24,11 +24,11 @@ For each valid ISBN, BookPlus searches in this order.
 2. Try the worldwide providers in the order listed in `$wgBookPlusWorldwideProviders`.
 3. Try the remaining providers in the order listed in `$wgBookPlusCountryProviders`.
 
-BookPlus stops at the first exact edition. A missing record or a provider error moves the search to the next catalog. Each provider ID is tried at most once, including cover requests. The lookup has an eight-second budget. HTTP timeouts shrink as the deadline approaches, and no new requests start after it.
+BookPlus keeps the bibliographic details from the first exact edition. A missing record or a provider error moves the search to the next catalog. Each provider ID is tried at most once, including cover requests. The lookup has an eight-second budget. HTTP timeouts shrink as the deadline approaches, and no new requests start after it.
 
 An ISBN can reach any enabled catalog, even if its prefix maps to a different country. To prevent requests to a provider, remove its ID from every country and worldwide list.
 
-If the matched record has no cover and Open Library is enabled in `$wgBookPlusWorldwideProviders`, BookPlus checks Open Library for a cover for the same ISBN unless it already tried that catalog. The card links to the cover source separately from the original record. If no cover is available, the card shows a book icon. Covers and icons appear on both desktop and mobile skins.
+When that edition has no cover URL, BookPlus continues in the same order through the remaining providers that can return covers. It takes the first cover for the same ISBN, links to its source separately, and keeps the original title, authors and publisher. For example, a record from NDL can use a cover from openBD. If the search runs out of time or finds no cover, the card shows a book icon. A URL that later fails to load in the browser does not trigger another catalog search.
 
 | Catalog | Provider ID | Default ISBN prefixes | API key |
 | --- | --- | --- | --- |
@@ -112,9 +112,13 @@ Google Books results link to the edition on Google Books and display its attribu
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
-### Requests and caching
+### Privacy and caching
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Kakao, openBD, Google Books and National Library of Korea lookups run without shared caching.
+Opening a valid ISBN page can send the normalized ISBN to multiple external catalogs, including for cover lookup. Requests originate from the wiki server and include its user agent and the relevant API key when required. BookPlus does not include the reader’s account name or cookies in catalog queries.
+
+The reader’s browser requests covers and attribution graphics directly from external hosts. These hosts receive the reader’s IP address and browser request headers. The images use a no-referrer policy. Review the providers’ terms and disclose these requests in your wiki’s privacy notice. To restrict providers, remove their IDs from both settings lists.
+
+BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Kakao, openBD, Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 
