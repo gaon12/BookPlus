@@ -1,6 +1,6 @@
 # BookPlus change log
 
-## 0.1.0 (beta)
+## 0.1.0 (stable)
 
 Initial release for MediaWiki 1.47+ and PHP 8.3+. No database migration is required.
 

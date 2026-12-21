@@ -1,5 +1,5 @@
 {{Extension
-|status = beta
+|status = stable
 |type1 = hook
 |type2 = api
 |hook1 = BookInformation
@@ -17,7 +17,8 @@
 }}
 '''BookPlus''' adds a book card to [[Manual:ISBN|Special:BookSources]]. Readers can see the title, authors, publisher, publication date, page count, description and cover when available. Select the cover to enlarge it. The standard search form and book source links remain available even when catalogs are offline.
 
-[https://github.com/gaon12/BookPlus/tree/main/docs/screenshots Screenshots of Vector and Minerva Neue]
+[[File:BookPlus 0.1.0 book details on MediaWiki 1.47.png|thumb|none|540px|alt=BookPlus showing the title, author, publisher, date and ISBN of a Japanese novel.|BookPlus in Vector 2022. The book icon appears when no cover is available.]]
+[https://github.com/gaon12/BookPlus/tree/main/docs/screenshots More screenshots, including dark mode and Minerva Neue]
 
 == Installation ==
 From the root of your MediaWiki installation, clone the [https://github.com/gaon12/BookPlus GitHub repository] into <code>extensions/BookPlus</code>.
@@ -26,7 +27,7 @@ From the root of your MediaWiki installation, clone the [https://github.com/gaon
 git clone https://github.com/gaon12/BookPlus.git extensions/BookPlus
 </syntaxhighlight>
 
-Alternatively, extract <code>BookPlus-0.1.0.zip</code> from the [https://github.com/gaon12/BookPlus/releases/tag/v0.1.0 beta release] into <code>extensions/</code>. Verify that <code>extensions/BookPlus/extension.json</code> exists.
+Alternatively, extract <code>BookPlus-0.1.0.zip</code> from the [https://github.com/gaon12/BookPlus/releases/tag/v0.1.0 GitHub release] into <code>extensions/</code>. Verify that <code>extensions/BookPlus/extension.json</code> exists.
 
 Add the following line to <code>LocalSettings.php</code>.
 
