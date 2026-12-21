@@ -2,17 +2,21 @@
 
 BookPlus adds a book details card to MediaWiki's `Special:BookSources` page (`특수:책찾기` in Korean). The card shows the title, authors, publisher, publication date, page count, ISBN, description, and cover when the source provides them. MediaWiki's search form and usual book source links remain available. If no provider has a record or the APIs are down, the page still shows those links.
 
+![BookPlus in Vector on MediaWiki 1.47](docs/screenshots/vector-2022-light-en.png)
+
+[Dark mode](docs/screenshots/vector-2022-dark-en.png) · [Mobile in Korean](docs/screenshots/minerva-light-ko.png) · [Change log](CHANGELOG.md)
+
 ## Installation
 
 BookPlus requires MediaWiki 1.47.0 or later and PHP 8.3 or later. If you run an older wiki, upgrade MediaWiki before installing this version of BookPlus.
 
-Put this repository in `extensions/BookPlus` and add the following to `LocalSettings.php`.
+Extract the release ZIP into `extensions/` or clone the repository into `extensions/BookPlus`. Check that `extensions/BookPlus/extension.json` exists. Add the following to `LocalSettings.php`.
 
 ```php
 wfLoadExtension( 'BookPlus' );
 ```
 
-Open `Special:BookSources/9780980200447` to try an ISBN. The extension uses MediaWiki's [BookInformation hook](https://www.mediawiki.org/wiki/Manual:Hooks/BookInformation). It needs no database updates.
+Check `Special:Version` for BookPlus, then open `Special:BookSources/9780980200447` to try an ISBN. The default configuration works without API keys. Composer is only needed for development. The extension uses MediaWiki's [BookInformation hook](https://www.mediawiki.org/wiki/Manual:Hooks/BookInformation). It needs no database updates.
 
 The book card and the unavailable message use [Codex](https://www.mediawiki.org/wiki/Codex) components through ResourceLoader. On a skin with light, dark, and automatic settings, BookPlus follows the selected appearance. The interface is available in English, Korean, Japanese, French, and German. MediaWiki selects the translation, and missing translations use its normal fallback. Titles and other metadata stay in the language supplied by the catalog.
 

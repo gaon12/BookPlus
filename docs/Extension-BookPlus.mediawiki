@@ -1,0 +1,40 @@
+{{Extension
+|status = beta
+|type1 = other
+|hook1 = BookInformation
+|author = [https://github.com/gaon12 gaon12] and BookPlus contributors
+|description = Shows book details and cover art on Special:BookSources.
+|version = 0.1.0
+|mediawiki = 1.47+
+|php = 8.3+
+|needs-updatephp = no
+|license = MIT
+|download = [https://github.com/gaon12/BookPlus/releases Releases]
+|readme = [https://github.com/gaon12/BookPlus#readme README]
+|changelog = [https://github.com/gaon12/BookPlus/blob/main/CHANGELOG.md Change log]
+|parameters = $wgBookPlusIsbnCountries, $wgBookPlusCountryProviders, $wgBookPlusDefaultCountry, $wgBookPlusWorldwideProviders, $wgBookPlusNationalLibraryOfKoreaApiKey, $wgBookPlusKakaoRestApiKey, $wgBookPlusGoogleBooksApiKey
+}}
+'''BookPlus''' adds a book card to [[Manual:ISBN|Special:BookSources]]. Readers can see the title, authors, publisher, publication date, page count, description and cover when available. The standard search form and book source links remain available even when catalogs are offline.
+
+[https://github.com/gaon12/BookPlus/tree/main/docs/screenshots Screenshots of Vector and Minerva Neue]
+
+== Installation ==
+# Download the release ZIP from [https://github.com/gaon12/BookPlus/releases GitHub] and extract it into <code>extensions/</code>. Verify that <code>extensions/BookPlus/extension.json</code> exists.
+# Add the following line to <code>LocalSettings.php</code>:
+<syntaxhighlight lang="php">
+wfLoadExtension( 'BookPlus' );
+</syntaxhighlight>
+# Check [[Special:Version]] on your wiki and open <code>Special:BookSources/9780980200447</code>.
+
+No database update or API key is required for the default lookup.
+
+== Catalogs and covers ==
+BookPlus tries the longest matching ISBN prefix first, then worldwide catalogs, then the remaining countries. It keeps the first matching edition. If that record lacks a cover, it checks the remaining cover providers for the same ISBN within the original eight-second budget.
+
+The default catalogs include NDL Search, openBD, the French and German national libraries and Open Library. The National Library of Korea, Kakao Book Search and Google Books require server-side keys. See [https://github.com/gaon12/BookPlus#providers configuration and API terms].
+
+== Privacy ==
+Opening a valid ISBN page can send the ISBN to multiple external services from the wiki server. Readers’ browsers load covers and attribution graphics directly from external hosts, which receive their IP addresses. Images use a no-referrer policy. To restrict lookups, remove unwanted providers from both the country and worldwide lists.
+
+== Support ==
+[https://github.com/gaon12/BookPlus/issues Report an issue] with your MediaWiki version, PHP version, skin and an example ISBN. Omit credentials and private configuration.
