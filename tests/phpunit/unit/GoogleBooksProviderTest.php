@@ -42,7 +42,10 @@ final class GoogleBooksProviderTest extends TestCase {
 					'publishedDate' => '2009',
 					'industryIdentifiers' => [ [ 'type' => 'ISBN_10', 'identifier' => '098020044X' ] ],
 					'description' => '<p>Read &amp; reflect.</p><p>Take your time.</p>',
-					'imageLinks' => [ 'thumbnail' => 'https://invalid.example/cover.jpg' ],
+					'imageLinks' => [
+						'thumbnail' => 'https://invalid.example/cover.jpg',
+						'large' => 'https://invalid.example/large.jpg',
+					],
 				],
 			],
 		], $history );
@@ -55,6 +58,7 @@ final class GoogleBooksProviderTest extends TestCase {
 		$this->assertSame( '2009', $book->published );
 		$this->assertSame( 'Read & reflect. Take your time.', $book->description );
 		$this->assertSame( '', $book->coverUrl );
+		$this->assertSame( '', $book->largeCoverUrl );
 		$this->assertSame( 'https://books.google.com/books?id=4LQU1YwhY6kC', $book->sourceUrl );
 		$this->assertSame( 'bookplus-attribution-googlebooks', $book->attributionMessage );
 		$uri = $history[0]['request']->getUri();

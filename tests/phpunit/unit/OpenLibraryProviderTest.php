@@ -33,7 +33,10 @@ final class OpenLibraryProviderTest extends TestCase {
 				'authors' => [ [ 'name' => 'John Miedema' ], [ 'name' => [] ] ],
 				'publishers' => [ [ 'name' => 'Litwin Books' ] ],
 				'number_of_pages' => 80,
-				'cover' => [ 'medium' => 'http://covers.openlibrary.org/b/id/5546156-M.jpg' ],
+				'cover' => [
+					'medium' => 'http://covers.openlibrary.org/b/id/5546156-M.jpg',
+					'large' => 'https://covers.openlibrary.org/b/id/5546156-L.jpg',
+				],
 				'url' => 'https://openlibrary.org@invalid.example/books/OL22853304M',
 			],
 		] ) ) ] ) );
@@ -47,6 +50,7 @@ final class OpenLibraryProviderTest extends TestCase {
 		$this->assertSame( 'Litwin Books', $book->publisher );
 		$this->assertSame( '80', $book->pages );
 		$this->assertSame( 'https://covers.openlibrary.org/b/id/5546156-M.jpg', $book->coverUrl );
+		$this->assertSame( 'https://covers.openlibrary.org/b/id/5546156-L.jpg', $book->largeCoverUrl );
 		$this->assertSame( 'https://openlibrary.org/isbn/' . self::ISBN, $book->sourceUrl );
 		parse_str( $history[0]['request']->getUri()->getQuery(), $query );
 		$this->assertSame( 'ISBN:9780980200447,ISBN:098020044X', $query['bibkeys'] );

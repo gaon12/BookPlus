@@ -28,7 +28,8 @@ final class BookCoverLookupTest extends TestCase {
 			'Le Petit Prince',
 			'bookplus-source-openlibrary',
 			'https://openlibrary.org/isbn/' . self::ISBN,
-			coverUrl: self::COVER_URL
+			coverUrl: self::COVER_URL,
+			largeCoverUrl: 'https://covers.openlibrary.org/b/id/2137711-L.jpg'
 		);
 		$lookup = new BookLookup( [ $this->provider( $primary ), $this->provider( $cover ) ] );
 
@@ -40,6 +41,7 @@ final class BookCoverLookupTest extends TestCase {
 		$this->assertSame( $primary->sourceUrl, $result->sourceUrl );
 		$this->assertSame( self::COVER_URL, $result->coverUrl );
 		$this->assertSame( $cover->sourceUrl, $result->coverSourceUrl );
+		$this->assertSame( $cover->largeCoverUrl, $result->largeCoverUrl );
 	}
 
 	public function testDoesNotLookUpAnotherCoverWhenThePrimaryCatalogHasOne(): void {

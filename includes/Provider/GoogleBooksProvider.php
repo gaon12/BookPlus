@@ -42,6 +42,15 @@ final class GoogleBooksProvider implements BookProvider {
 			}
 			$authors = array_filter( array_map( [ Book::class, 'text' ], (array)( $volume['authors'] ?? [] ) ) );
 
+			$hosts = [ 'books.google.com', 'books.googleusercontent.com' ];
+			$images = $volume['imageLinks'] ?? [];
+			$large = Book::httpsUrl( $images['large'] ?? null, $hosts )
+				?: Book::httpsUrl( $images['extraLarge'] ?? null, $hosts )
+				?: Book::httpsUrl( $images['medium'] ?? null, $hosts );
+			$preview = Book::httpsUrl( $images['small'] ?? null, $hosts )
+				?: Book::httpsUrl( $images['thumbnail'] ?? null, $hosts )
+				?: Book::httpsUrl( $images['smallThumbnail'] ?? null, $hosts );
+
 			return new Book(
 				title: $title,
 				sourceMessage: 'bookplus-source-googlebooks',
@@ -51,10 +60,8 @@ final class GoogleBooksProvider implements BookProvider {
 				published: Book::text( $volume['publishedDate'] ?? null ),
 				pages: Book::text( $volume['pageCount'] ?? null ),
 				description: Book::description( $volume['description'] ?? null ),
-				coverUrl: Book::httpsUrl(
-					$volume['imageLinks']['thumbnail'] ?? $volume['imageLinks']['smallThumbnail'] ?? null,
-					[ 'books.google.com', 'books.googleusercontent.com' ]
-				),
+				coverUrl: $preview ?: $large,
+				largeCoverUrl: $large,
 				attributionImageUrl: 'https://books.google.com/googlebooks/images/poweredby.png',
 				attributionMessage: 'bookplus-attribution-googlebooks'
 			);

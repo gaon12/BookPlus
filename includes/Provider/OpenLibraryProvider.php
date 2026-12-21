@@ -30,6 +30,10 @@ final class OpenLibraryProvider implements BookProvider {
 				continue;
 			}
 
+			$hosts = [ 'covers.openlibrary.org' ];
+			$large = Book::httpsUrl( $record['cover']['large'] ?? null, $hosts );
+			$preview = Book::httpsUrl( $record['cover']['medium'] ?? null, $hosts )
+				?: Book::httpsUrl( $record['cover']['small'] ?? null, $hosts );
 			return new Book(
 				title: $title,
 				sourceMessage: 'bookplus-source-openlibrary',
@@ -39,10 +43,8 @@ final class OpenLibraryProvider implements BookProvider {
 				publisher: self::names( $record['publishers'] ?? null ),
 				published: Book::text( $record['publish_date'] ?? null ),
 				pages: Book::text( $record['number_of_pages'] ?? null ),
-				coverUrl: Book::httpsUrl(
-					$record['cover']['medium'] ?? $record['cover']['small'] ?? null,
-					[ 'covers.openlibrary.org' ]
-				)
+				coverUrl: $preview ?: $large,
+				largeCoverUrl: $large
 			);
 		}
 		return null;

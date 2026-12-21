@@ -18,6 +18,7 @@ final class Book {
 		public readonly string $attributionMessage = '',
 		public readonly string $publishedMessage = 'bookplus-published',
 		public readonly string $coverSourceUrl = '',
+		public readonly string $largeCoverUrl = '',
 	) {
 	}
 
@@ -25,6 +26,7 @@ final class Book {
 	public function withCoverFrom( Book $coverBook ): self {
 		return new self( ...array_replace( get_object_vars( $this ), [
 			'coverUrl' => $coverBook->coverUrl,
+			'largeCoverUrl' => $coverBook->largeCoverUrl,
 			'coverSourceUrl' => $coverBook->sourceUrl,
 			'attributionImageUrl' => $this->attributionImageUrl ?: $coverBook->attributionImageUrl,
 			'attributionMessage' => $this->attributionMessage ?: $coverBook->attributionMessage,

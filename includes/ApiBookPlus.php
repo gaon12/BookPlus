@@ -40,6 +40,7 @@ final class ApiBookPlus extends ApiBase {
 			if ( $cover ) {
 				$data = [
 					'coverUrl' => $cover->coverUrl,
+					'largeCoverUrl' => $cover->largeCoverUrl,
 					'coverSourceUrl' => $cover->sourceUrl,
 					'attributionImageUrl' => $cover->attributionImageUrl,
 					'attributionMessage' => $cover->attributionMessage,
