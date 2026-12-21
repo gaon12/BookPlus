@@ -10,7 +10,15 @@ BookPlus adds a book details card to MediaWiki's `Special:BookSources` page (`íŠ
 
 BookPlus requires MediaWiki 1.47.0 or later and PHP 8.3 or later. If you run an older wiki, upgrade MediaWiki before installing this version of BookPlus.
 
-Extract the release ZIP into `extensions/` or clone the repository into `extensions/BookPlus`. Check that `extensions/BookPlus/extension.json` exists. Add the following to `LocalSettings.php`.
+From the root of your MediaWiki installation, run the following command.
+
+```sh
+git clone https://github.com/gaon12/BookPlus.git extensions/BookPlus
+```
+
+Alternatively, use **Code â†’ Download ZIP** on [GitHub](https://github.com/gaon12/BookPlus). Extract the archive into `extensions/` and rename the extracted folder to `BookPlus`. Check that `extensions/BookPlus/extension.json` exists.
+
+Add the following to `LocalSettings.php`.
 
 ```php
 wfLoadExtension( 'BookPlus' );

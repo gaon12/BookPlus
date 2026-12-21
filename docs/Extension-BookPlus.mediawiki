@@ -9,22 +9,31 @@
 |php = 8.3+
 |needs-updatephp = no
 |license = MIT
-|download = [https://github.com/gaon12/BookPlus/releases Releases]
+|download = [https://github.com/gaon12/BookPlus GitHub repository]
 |readme = [https://github.com/gaon12/BookPlus#readme README]
 |changelog = [https://github.com/gaon12/BookPlus/blob/main/CHANGELOG.md Change log]
 |parameters = $wgBookPlusIsbnCountries, $wgBookPlusCountryProviders, $wgBookPlusDefaultCountry, $wgBookPlusWorldwideProviders, $wgBookPlusNationalLibraryOfKoreaApiKey, $wgBookPlusKakaoRestApiKey, $wgBookPlusGoogleBooksApiKey
 }}
-'''BookPlus''' adds a book card to [[Manual:ISBN|Special:BookSources]]. Readers can see the title, authors, publisher, publication date, page count, description and cover when available. The standard search form and book source links remain available even when catalogs are offline.
+'''BookPlus''' adds a book card to [[Manual:ISBN|Special:BookSources]]. Readers can see the title, authors, publisher, publication date, page count, description and cover when available. Select the cover to enlarge it. The standard search form and book source links remain available even when catalogs are offline.
 
 [https://github.com/gaon12/BookPlus/tree/main/docs/screenshots Screenshots of Vector and Minerva Neue]
 
 == Installation ==
-# Download the release ZIP from [https://github.com/gaon12/BookPlus/releases GitHub] and extract it into <code>extensions/</code>. Verify that <code>extensions/BookPlus/extension.json</code> exists.
-# Add the following line to <code>LocalSettings.php</code>:
+From the root of your MediaWiki installation, clone the [https://github.com/gaon12/BookPlus GitHub repository] into <code>extensions/BookPlus</code>.
+
+<syntaxhighlight lang="bash">
+git clone https://github.com/gaon12/BookPlus.git extensions/BookPlus
+</syntaxhighlight>
+
+Alternatively, choose '''Code → Download ZIP''' on GitHub and rename the extracted folder to <code>BookPlus</code> under <code>extensions/</code>. Verify that <code>extensions/BookPlus/extension.json</code> exists.
+
+Add the following line to <code>LocalSettings.php</code>.
+
 <syntaxhighlight lang="php">
 wfLoadExtension( 'BookPlus' );
 </syntaxhighlight>
-# Check [[Special:Version]] on your wiki and open <code>Special:BookSources/9780980200447</code>.
+
+Check <code>Special:Version</code> on your wiki and open <code>Special:BookSources/9780980200447</code>.
 
 No database update or API key is required for the default lookup.
 
@@ -35,6 +44,9 @@ The search form and links are available while the book card loads. With JavaScri
 BookPlus tries the longest matching ISBN prefix first, then worldwide catalogs, then the remaining countries. It keeps the first matching edition. If that record lacks a cover, it checks the remaining cover providers for the same ISBN within the original eight-second budget.
 
 The default catalogs include NDL Search, openBD, the French and German national libraries and Open Library. The National Library of Korea, Kakao Book Search and Google Books require server-side keys. See [https://github.com/gaon12/BookPlus#providers configuration and API terms].
+
+== Request limits ==
+Metadata and cover requests share the <code>bookplus</code> limit in [[Manual:$wgRateLimits|$wgRateLimits]]. See [https://github.com/gaon12/BookPlus#request-limits request limits] for defaults and configuration.
 
 == Privacy ==
 Opening a valid ISBN page can send the ISBN to multiple external services from the wiki server. Readers’ browsers load covers and attribution graphics directly from external hosts, which receive their IP addresses. Images use a no-referrer policy. To restrict lookups, remove unwanted providers from both the country and worldwide lists.
