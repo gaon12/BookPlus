@@ -20,8 +20,10 @@ final class CachedBookProvider implements BookProvider {
 			function ( $old, &$ttl ) use ( $isbn ): array {
 				try {
 					$book = $this->provider->findBook( $isbn );
-				} catch ( ProviderUnavailable ) {
-					$ttl = 60;
+				} catch ( ProviderUnavailable $error ) {
+					$ttl = $error->getCode() === ProviderUnavailable::BUDGET_EXHAUSTED
+						? WANObjectCache::TTL_UNCACHEABLE
+						: 60;
 					return [];
 				}
 				if ( $book === null ) {

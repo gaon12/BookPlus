@@ -143,7 +143,7 @@ An API lookup from a valid ISBN page can send the normalized ISBN to multiple ex
 
 The reader’s browser requests covers and attribution graphics directly from external hosts. These hosts receive the reader’s IP address and browser request headers. The images use a no-referrer policy. Review the providers’ terms and disclose these requests in your wiki’s privacy notice. To restrict providers, remove their IDs from both settings lists.
 
-BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Kakao, openBD, Google Books and National Library of Korea lookups run without shared caching.
+BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Expiration of the shared lookup deadline is not cached as a catalog failure. Kakao, openBD, Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 

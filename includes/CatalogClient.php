@@ -47,7 +47,7 @@ final class CatalogClient {
 		if ( $this->deadline !== null ) {
 			$remaining = ( $this->deadline - hrtime( true ) ) / 1e9;
 			if ( $remaining < 0.01 ) {
-				throw new ProviderUnavailable( 'The lookup timed out.' );
+				throw new ProviderUnavailable( 'The lookup timed out.', ProviderUnavailable::BUDGET_EXHAUSTED );
 			}
 			$options = [
 				'timeout' => min( 3, $remaining ),
@@ -66,7 +66,9 @@ final class CatalogClient {
 			$body = $response->getBody();
 			try {
 				$content = '';
-				if ( $response->getStatusCode() === 200 ) {
+				if ( $response->getStatusCode() === 200 &&
+					(int)$response->getHeaderLine( 'Content-Length' ) <= self::MAX_BYTES
+				) {
 					while ( !$body->eof() && strlen( $content ) <= self::MAX_BYTES ) {
 						$chunk = $body->read( min( 8192, self::MAX_BYTES + 1 - strlen( $content ) ) );
 						if ( $this->deadline !== null && hrtime( true ) >= $this->deadline ) {
@@ -82,6 +84,9 @@ final class CatalogClient {
 				$body->close();
 			}
 		} catch ( GuzzleException | RuntimeException ) {
+			if ( $this->deadline !== null && hrtime( true ) >= $this->deadline ) {
+				throw new ProviderUnavailable( 'The lookup timed out.', ProviderUnavailable::BUDGET_EXHAUSTED );
+			}
 			// Transport exceptions can include the URL with credentials.
 			throw new ProviderUnavailable( 'The book provider request failed.' );
 		}

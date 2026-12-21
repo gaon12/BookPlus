@@ -14,6 +14,7 @@ use MediaWiki\Extension\BookPlus\Provider\KakaoBooksProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenBDProvider;
 use MediaWiki\Extension\BookPlus\ProviderUnavailable;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\StreamInterface;
 
 /**
  * @covers \MediaWiki\Extension\BookPlus\Provider\KakaoBooksProvider
@@ -87,6 +88,17 @@ final class AdditionalCatalogTest extends TestCase {
 		$this->assertSame( "https://api.openbd.jp/v1/get?isbn=$isbn", (string)$this->history[0]['request']->getUri() );
 	}
 
+	public function testRejectsOversizedResponsesWithoutReadingTheBody(): void {
+		$body = $this->createMock( StreamInterface::class );
+		$body->expects( $this->never() )->method( 'read' );
+		$body->expects( $this->once() )->method( 'close' );
+		$response = new Response( 200, [ 'Content-Length' => '524289' ], $body );
+		$handler = HandlerStack::create( new MockHandler( [ $response ] ) );
+		$client = new CatalogClient( new Client( [ 'handler' => $handler ] ) );
+		$this->expectException( ProviderUnavailable::class );
+		$client->getJson( 'https://example.test/books', [] );
+	}
+
 	public function testDeadlineStopsFurtherLookupsAndLimitsRequestTime(): void {
 		$provider = $this->createMock( BookProvider::class );
 		$provider->expects( $this->never() )->method( 'findBook' );
@@ -97,6 +109,7 @@ final class AdditionalCatalogTest extends TestCase {
 		$this->assertSame( [ null ], $client->getJson( $endpoint, [] ) );
 		$this->assertLessThanOrEqual( 0.5, $this->history[0]['options']['timeout'] );
 		$client->setDeadline( 0 );
+		$this->expectExceptionCode( ProviderUnavailable::BUDGET_EXHAUSTED );
 		$this->expectException( ProviderUnavailable::class );
 		$client->getJson( $endpoint, [] );
 	}
