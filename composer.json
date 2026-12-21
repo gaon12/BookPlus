@@ -3,6 +3,9 @@
 	"description": "Shows ISBN metadata on MediaWiki's book sources page.",
 	"type": "mediawiki-extension",
 	"license": "MIT",
+	"require": {
+		"php": ">=8.3.0"
+	},
 	"require-dev": {
 		"guzzlehttp/guzzle": "^7.9",
 		"mediawiki/mediawiki-codesniffer": "^52.0",

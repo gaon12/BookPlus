@@ -2,9 +2,9 @@
 
 namespace MediaWiki\Extension\BookPlus;
 
-use MediaWiki\Hook\BookInformationHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Specials\Hook\BookInformationHook;
 
 final class BookInformationHandler implements BookInformationHook {
 	public function __construct( private readonly BookProvider $lookup ) {

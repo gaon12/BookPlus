@@ -4,7 +4,9 @@ BookPlus adds a book details card to MediaWiki's `Special:BookSources` page (`íŠ
 
 ## Installation
 
-Put this repository in `extensions/BookPlus` on MediaWiki 1.43 or later. Add the following to `LocalSettings.php`.
+BookPlus requires MediaWiki 1.47.0 or later and PHP 8.3 or later. If you run an older wiki, upgrade MediaWiki before installing this version of BookPlus.
+
+Put this repository in `extensions/BookPlus` and add the following to `LocalSettings.php`.
 
 ```php
 wfLoadExtension( 'BookPlus' );
