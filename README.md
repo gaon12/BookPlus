@@ -124,6 +124,19 @@ Google Books results link to the edition on Google Books and display its attribu
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
+### Request limits
+
+Both metadata and cover requests count toward MediaWiki’s `bookplus` rate limit. The defaults are 30 requests per minute per IP for anonymous and new users, and 60 per minute per registered account. A lookup can use two requests and contact multiple catalogs. These limits do not replace upstream service quotas. MediaWiki needs a working rate-limit cache shared across requests. Its standard exemptions apply.
+
+To change the limits in `LocalSettings.php`, set the maximum request count and window in seconds for each group. For example, to allow 20 requests per IP and 40 per account per minute, use the following settings.
+
+```php
+$wgRateLimits['bookplus']['ip'] = [ 20, 60 ];
+$wgRateLimits['bookplus']['user'] = [ 40, 60 ];
+```
+
+On an isolated test wiki with a working cache, set both provider lists to an empty array and set the IP limit to `[ 1, 60 ]`. Send two anonymous `action=bookplus` requests for valid ISBNs within a minute. The first should return `found: false` and the second should report `ratelimited`. Restore your settings after testing.
+
 ### Privacy and caching
 
 An API lookup from a valid ISBN page can send the normalized ISBN to multiple external catalogs, including for cover lookup. Requests originate from the wiki server and include its user agent and the relevant API key when required. BookPlus does not include the reader’s account name or cookies in catalog queries.

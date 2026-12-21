@@ -59,6 +59,12 @@
 		}
 	},
 	"ServiceWiringFiles": [ "includes/ServiceWiring.php" ],
+	"RateLimits": {
+		"bookplus": {
+			"ip": [ 30, 60 ],
+			"user": [ 60, 60 ]
+		}
+	},
 	"APIModules": {
 		"bookplus": {
 			"class": "MediaWiki\\Extension\\BookPlus\\ApiBookPlus",

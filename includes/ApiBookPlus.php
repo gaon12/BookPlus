@@ -25,6 +25,9 @@ final class ApiBookPlus extends ApiBase {
 		if ( $isbn === null ) {
 			$this->dieWithError( 'bookplus-invalid-isbn', 'invalidisbn' );
 		}
+		if ( $this->getUser()->pingLimiter( 'bookplus' ) ) {
+			$this->dieWithError( 'apierror-ratelimited', 'ratelimited', null, 429 );
+		}
 		$this->getMain()->setCacheMode( 'private' );
 		$tokens = new CoverContinuation( $this->getConfig()->get( MainConfigNames::SecretKey ) );
 		$data = [];
