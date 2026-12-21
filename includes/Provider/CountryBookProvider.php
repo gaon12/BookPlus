@@ -8,7 +8,7 @@ use MediaWiki\Extension\BookPlus\BookProvider;
 use MediaWiki\Extension\BookPlus\CatalogClient;
 
 final class CountryBookProvider implements BookProvider {
-	private const LOOKUP_TIMEOUT_SECONDS = 8;
+	public const LOOKUP_TIMEOUT_SECONDS = 8;
 
 	/**
 	 * @param array<int|string,string> $countriesByPrefix Longest matching prefix wins
@@ -26,6 +26,17 @@ final class CountryBookProvider implements BookProvider {
 	}
 
 	public function findBook( string $isbn ): ?Book {
+		$expires = microtime( true ) + self::LOOKUP_TIMEOUT_SECONDS;
+		[ $book, $remaining ] = $this->lookupStage( $isbn, $expires );
+		if ( !$remaining ) {
+			return $book;
+		}
+		[ $cover ] = $this->lookupStage( $isbn, $expires, $remaining );
+		return $cover ? $book->withCoverFrom( $cover ) : $book;
+	}
+
+	/** @return array{?Book,list<string>} */
+	public function lookupStage( string $isbn, float $expires, ?array $remaining = null ): array {
 		$country = $this->defaultCountry;
 		for ( $length = strlen( $isbn ); $length >= 4; $length-- ) {
 			$prefix = substr( $isbn, 0, $length );
@@ -41,10 +52,10 @@ final class CountryBookProvider implements BookProvider {
 			$ordered += $providers;
 		}
 		$lookup = new BookLookup( $ordered, [ 'ndl', 'bnf', 'dnb' ] );
-		$deadline = hrtime( true ) + self::LOOKUP_TIMEOUT_SECONDS * 1e9;
+		$deadline = hrtime( true ) + ( $expires - microtime( true ) ) * 1e9;
 		$this->client?->setDeadline( $deadline );
 		try {
-			return $lookup->findBook( $isbn, $deadline );
+			return $lookup->findStage( $isbn, $deadline, $remaining );
 		} finally {
 			$this->client?->setDeadline( null );
 		}

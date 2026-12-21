@@ -14,12 +14,31 @@ final class BookLookup {
 	}
 
 	public function findBook( string $isbn, ?float $deadline = null ): ?Book {
-		$primary = null;
+		[ $book, $remaining ] = $this->findStage( $isbn, $deadline );
+		if ( !$remaining ) {
+			return $book;
+		}
+		[ $cover ] = $this->findStage( $isbn, $deadline, $remaining );
+		return $cover ? $book->withCoverFrom( $cover ) : $book;
+	}
+
+	/**
+	 * A non-null list resumes the lookup for a cover only.
+	 * @param string $isbn
+	 * @param float|null $deadline Monotonic time in nanoseconds
+	 * @param list<int|string>|null $remaining
+	 * @return array{?Book,list<int|string>}
+	 */
+	public function findStage( string $isbn, ?float $deadline, ?array $remaining = null ): array {
+		$pending = $this->providers;
 		foreach ( $this->providers as $id => $provider ) {
+			unset( $pending[$id] );
 			if ( $deadline !== null && hrtime( true ) >= $deadline ) {
 				break;
 			}
-			if ( $primary !== null && in_array( $id, $this->metadataOnly, true ) ) {
+			if ( $remaining !== null && ( !in_array( $id, $remaining, true ) ||
+				in_array( $id, $this->metadataOnly, true ) )
+			) {
 				continue;
 			}
 			try {
@@ -31,10 +50,12 @@ final class BookLookup {
 				continue;
 			}
 			if ( $book->coverUrl !== '' ) {
-				return $primary ? $primary->withCoverFrom( $book ) : $book;
+				return [ $book, [] ];
 			}
-			$primary ??= $book;
+			if ( $remaining === null ) {
+				return [ $book, array_values( array_diff( array_keys( $pending ), $this->metadataOnly ) ) ];
+			}
 		}
-		return $primary;
+		return [ null, [] ];
 	}
 }

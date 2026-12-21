@@ -61,6 +61,30 @@ final class CountryBookProviderTest extends TestCase {
 		$this->assertSame( $expected, $router->findBook( $isbn ) );
 	}
 
+	public function testReturnsMetadataBeforeCallingRemainingCoverProviders(): void {
+		$first = $this->createMock( BookProvider::class );
+		$first->expects( $this->once() )->method( 'findBook' )->willReturn( null );
+		$record = new Book( 'First', 'source', 'https://example.test/' );
+		$local = $this->createMock( BookProvider::class );
+		$local->expects( $this->once() )->method( 'findBook' )->willReturn( $record );
+		$cover = $this->createMock( BookProvider::class );
+		$cover->expects( $this->once() )->method( 'findBook' )->with( '9784101010014' )
+			->willReturn( new Book( 'Cover', 'source', 'https://example.test/', coverUrl: 'https://example.test/x' ) );
+		$router = new CountryBookProvider(
+			[ '9784' => 'JP' ],
+			[ 'JP' => [ 'first' => $first, 'ndl' => $local ], 'FR' => [ 'bnf' => $first ] ],
+			'',
+			[ 'open-library' => $cover ]
+		);
+		$expires = microtime( true ) + 8;
+		[ $book, $remaining ] = $router->lookupStage( '9784101010014', $expires );
+		$this->assertSame( $record, $book );
+		$this->assertSame( [ 'open-library' ], $remaining );
+		$this->assertSame( [ null, [] ], $router->lookupStage( '9784101010014', 0, $remaining ) );
+		[ $image ] = $router->lookupStage( '9784101010014', $expires, $remaining );
+		$this->assertSame( 'https://example.test/x', $image->coverUrl );
+	}
+
 	public function testExpandsInOrderWithoutDuplicates(): void {
 		$calls = [];
 		$providers = [];
