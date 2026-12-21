@@ -8,6 +8,8 @@
 	"bookplus-expected-publication": "Voraussichtliches Erscheinungsdatum",
 	"bookplus-pages": "Seitenzahl",
 	"bookplus-isbn": "ISBN",
+	"bookplus-enlarge-cover": "Cover von „$1“ vergrößern",
+	"bookplus-close-cover": "Coveransicht schließen",
 	"bookplus-cover-source": "Quelle des Buchcovers",
 	"bookplus-unavailable": "Für diese ISBN sind keine Buchdaten verfügbar. Du kannst das Buch über die Links unten suchen.",
 	"bookplus-source-openlibrary": "Dieses Buch in Open Library ansehen",

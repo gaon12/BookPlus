@@ -28,6 +28,8 @@ The page renders its search form and standard source links without waiting for e
 
 The ResourceLoader module calls the wiki’s read-only Action API with `action=bookplus&isbn=9780980200447&format=json&formatversion=2`. When the response includes `bookplus.covercontinue`, the client passes that value as `covercontinue` with the same ISBN. This signed value limits the second request to the remaining providers and expires at the original deadline. API keys stay on the wiki server. The eight-second budget covers catalog lookups, excluding browser image transfer and page rendering.
 
+Select the cover with a click, tap, Enter or Space to open a larger view. Close it with Escape, the close button or a click outside the image. When Open Library or Google Books supplies a larger image, the browser requests it only when the viewer opens. If it is unavailable, the viewer keeps the original image.
+
 ## Providers
 
 For each valid ISBN, BookPlus searches in this order.

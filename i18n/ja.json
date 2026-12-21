@@ -8,6 +8,8 @@
 	"bookplus-expected-publication": "出版予定日",
 	"bookplus-pages": "ページ数",
 	"bookplus-isbn": "ISBN",
+	"bookplus-enlarge-cover": "『$1』の表紙を拡大",
+	"bookplus-close-cover": "表紙を閉じる",
 	"bookplus-cover-source": "表紙画像の出典",
 	"bookplus-unavailable": "このISBNの書誌情報を取得できませんでした。下のリンクから書籍を探せます。",
 	"bookplus-source-openlibrary": "Open Libraryでこの本を見る",

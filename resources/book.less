@@ -9,12 +9,48 @@
 		padding: @spacing-100;
 	}
 
+	.bookplus-zoom,
 	.bookplus-cover {
 		display: block;
-		inline-size: clamp( 4rem, 18vw, 7rem );
+		inline-size: clamp( 7rem, 30vw, 11.5rem );
 		max-inline-size: 100%;
 		block-size: auto;
 		border-radius: @border-radius-base;
+	}
+
+	.bookplus-zoom {
+		position: relative;
+		align-self: flex-start;
+		flex-shrink: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: zoom-in;
+
+		.bookplus-cover {
+			inline-size: 100%;
+		}
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			inset-inline-end: @spacing-50;
+			inset-block-end: @spacing-50;
+		}
+
+		&::before {
+			inline-size: 32px;
+			block-size: 32px;
+			background-color: @background-color-base;
+			border-radius: 50%;
+			box-shadow: 0 1px 4px rgba( 0, 0, 0, 0.25 );
+		}
+
+		&::after {
+			.cdx-mixin-css-icon( @cdx-icon-zoom-in, @color-base, 20px );
+			margin: 6px;
+		}
 	}
 
 	.bookplus-cover--placeholder {
@@ -113,4 +149,66 @@
 	to {
 		opacity: 1;
 	}
+}
+
+@media ( max-width: 480px ) {
+	.bookplus .bookplus-card {
+		justify-content: center;
+
+		.bookplus-zoom,
+		> .bookplus-cover {
+			inline-size: clamp( 8rem, 40vw, 11.5rem );
+		}
+
+		.cdx-card__text {
+			flex-basis: 100%;
+		}
+	}
+}
+
+html:has( .bookplus-viewer[ open ] ) {
+	overflow: hidden;
+}
+
+.bookplus-viewer {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	padding: 0;
+	border: 0;
+	max-inline-size: 94vw;
+	max-block-size: 96vh;
+	background: transparent;
+	overflow: visible;
+
+	&::backdrop {
+		background-color: rgba( 0, 0, 0, 0.82 );
+	}
+
+	.bookplus-preview {
+		display: block;
+		inline-size: ~"min(90vw, 60vh, 44rem)";
+		max-block-size: calc( 96vh - 52px );
+		max-block-size: calc( 96dvh - 52px );
+		object-fit: contain;
+	}
+
+	.bookplus-close {
+		display: block;
+		margin: 0 0 @spacing-50 auto;
+		inline-size: 44px;
+		block-size: 44px;
+		border-radius: 50%;
+		border: 0;
+		background-color: @background-color-base;
+		color: @color-base;
+		font: 30px/1 sans-serif;
+		cursor: pointer;
+	}
+}
+
+.bookplus .bookplus-zoom:focus-visible,
+.bookplus-viewer .bookplus-close:focus-visible {
+	outline: 3px solid @color-progressive;
+	outline-offset: 3px;
 }

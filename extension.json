@@ -91,6 +91,8 @@
 				"bookplus-pages",
 				"bookplus-isbn",
 				"bookplus-cover-source",
+				"bookplus-enlarge-cover",
+				"bookplus-close-cover",
 				"bookplus-unavailable",
 				"bookplus-source-openlibrary",
 				"bookplus-source-googlebooks",

@@ -67,6 +67,47 @@
 		card.setAttribute( 'aria-busy', 'false' );
 	}
 
+	function coverButton( img, title, largeUrl ) {
+		const button = element( 'button', 'bookplus-zoom' );
+		const label = mw.msg( 'bookplus-enlarge-cover', title );
+		button.type = 'button';
+		button.title = label;
+		button.setAttribute( 'aria-label', label );
+		button.setAttribute( 'aria-haspopup', 'dialog' );
+		button.append( img );
+		button.addEventListener( 'click', () => {
+			const dialog = element( 'dialog', 'bookplus-viewer' );
+			dialog.setAttribute( 'aria-label', label );
+			const close = element( 'button', 'bookplus-close', '×' );
+			close.type = 'button';
+			close.setAttribute( 'aria-label', mw.msg( 'bookplus-close-cover' ) );
+			const preview = img.cloneNode();
+			preview.className = 'bookplus-preview';
+			preview.alt = title;
+			dialog.append( close, preview );
+			close.addEventListener( 'click', () => dialog.close() );
+			dialog.addEventListener( 'click', ( event ) => {
+				if ( event.target === dialog ) {
+					dialog.close();
+				}
+			} );
+			dialog.addEventListener( 'close', () => dialog.remove(), { once: true } );
+			document.body.append( dialog );
+			dialog.showModal();
+
+			// Keep the loaded thumbnail visible until a larger image is available.
+			if ( largeUrl && largeUrl !== img.src ) {
+				const large = image( 'bookplus-preview', largeUrl, title );
+				large.onload = () => {
+					if ( dialog.open && large.naturalWidth > img.naturalWidth ) {
+						preview.replaceWith( large );
+					}
+				};
+			}
+		} );
+		return button;
+	}
+
 	function showCover( card, data ) {
 		const slot = card.querySelector( '.bookplus-cover' );
 		function fallback() {
@@ -87,7 +128,8 @@
 		};
 		img.onload = () => {
 			clearTimeout( timeout );
-			slot.replaceWith( img );
+			const title = card.querySelector( '.cdx-card__text__title' ).textContent;
+			slot.replaceWith( coverButton( img, title, data.largeCoverUrl ) );
 			if ( data.coverSourceUrl ) {
 				const source = card.querySelector( '.bookplus-source' );
 				source.append( sourceLink( data.coverSourceUrl, 'bookplus-cover-source' ) );

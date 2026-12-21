@@ -8,6 +8,8 @@
 	"bookplus-expected-publication": "Expected publication date",
 	"bookplus-pages": "Pages",
 	"bookplus-isbn": "ISBN",
+	"bookplus-enlarge-cover": "Enlarge cover of $1",
+	"bookplus-close-cover": "Close cover preview",
 	"bookplus-cover-source": "Cover source",
 	"bookplus-unavailable": "Book details are unavailable for this ISBN. You can still look for the book using the links below.",
 	"bookplus-source-openlibrary": "View this book in Open Library",
