@@ -30,16 +30,16 @@ final class BookLookup {
 	 * @return array{?Book,list<int|string>}
 	 */
 	public function findStage( string $isbn, ?float $deadline, ?array $remaining = null ): array {
-		$pending = $this->providers;
-		foreach ( $this->providers as $id => $provider ) {
-			unset( $pending[$id] );
+		$providers = $this->providers;
+		if ( $remaining !== null ) {
+			$eligible = array_diff( $remaining, $this->metadataOnly );
+			$providers = array_intersect_key( $providers, array_flip( $eligible ) );
+		}
+		$visited = 0;
+		foreach ( $providers as $provider ) {
+			$visited++;
 			if ( $deadline !== null && hrtime( true ) >= $deadline ) {
 				break;
-			}
-			if ( $remaining !== null && ( !in_array( $id, $remaining, true ) ||
-				in_array( $id, $this->metadataOnly, true ) )
-			) {
-				continue;
 			}
 			try {
 				$book = $provider->findBook( $isbn );
@@ -53,7 +53,8 @@ final class BookLookup {
 				return [ $book, [] ];
 			}
 			if ( $remaining === null ) {
-				return [ $book, array_values( array_diff( array_keys( $pending ), $this->metadataOnly ) ) ];
+				$pending = array_slice( array_keys( $providers ), $visited );
+				return [ $book, array_values( array_diff( $pending, $this->metadataOnly ) ) ];
 			}
 		}
 		return [ null, [] ];
