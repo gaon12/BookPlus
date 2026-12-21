@@ -10,10 +10,12 @@ use GuzzleHttp\Psr7\Response;
 use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
 use MediaWiki\Extension\BookPlus\CatalogClient;
+use MediaWiki\Extension\BookPlus\Provider\OpenBDProvider;
 use MediaWiki\Extension\BookPlus\ProviderUnavailable;
 use PHPUnit\Framework\TestCase;
 
 /**
+ * @covers \MediaWiki\Extension\BookPlus\Provider\OpenBDProvider
  * @covers \MediaWiki\Extension\BookPlus\CatalogClient
  * @covers \MediaWiki\Extension\BookPlus\BookLookup
  */
@@ -25,6 +27,30 @@ final class AdditionalCatalogTest extends TestCase {
 		$stack = HandlerStack::create( new MockHandler( $queue ) );
 		$stack->push( Middleware::history( $this->history ) );
 		return new CatalogClient( new Client( [ 'handler' => $stack ] ) );
+	}
+
+	public function testOpenBDMatchesOnlyTheRequestedEdition(): void {
+		$isbn = '9784101010014';
+		$client = $this->client( [ null ], [ [ 'summary' => [ 'isbn' => '9788996991342', 'title' => 'Wrong' ] ] ],
+			[ [
+				'summary' => [
+					'isbn' => $isbn, 'title' => '吾輩は猫である', 'pubdate' => '200306',
+					'cover' => 'https://evil.test/cover',
+				],
+				'onix' => [ 'CollateralDetail' => [ 'TextContent' => [
+					[ 'TextType' => '03', 'Text' => '<p>Example</p>' ],
+				] ] ],
+			] ]
+		);
+		$provider = new OpenBDProvider( $client );
+		$this->assertNull( $provider->findBook( $isbn ) );
+		$this->assertNull( $provider->findBook( $isbn ) );
+		$book = $provider->findBook( $isbn );
+		$this->assertSame( '吾輩は猫である', $book->title );
+		$this->assertSame( '2003-06', $book->published );
+		$this->assertSame( 'Example', $book->description );
+		$this->assertSame( '', $book->coverUrl );
+		$this->assertSame( "https://api.openbd.jp/v1/get?isbn=$isbn", (string)$this->history[0]['request']->getUri() );
 	}
 
 	public function testDeadlineStopsFurtherLookupsAndLimitsRequestTime(): void {

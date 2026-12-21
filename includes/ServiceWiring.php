@@ -6,6 +6,7 @@ use MediaWiki\Extension\BookPlus\Provider\CountryBookProvider;
 use MediaWiki\Extension\BookPlus\Provider\GoogleBooksProvider;
 use MediaWiki\Extension\BookPlus\Provider\NationalDietLibraryProvider;
 use MediaWiki\Extension\BookPlus\Provider\NationalLibraryOfKoreaProvider;
+use MediaWiki\Extension\BookPlus\Provider\OpenBDProvider;
 use MediaWiki\Extension\BookPlus\Provider\OpenLibraryProvider;
 use MediaWiki\Extension\BookPlus\Provider\SruBookProvider;
 use MediaWiki\MediaWikiServices;
@@ -23,6 +24,7 @@ return [
 		$config = $services->getMainConfig();
 
 		$providers = [
+			'openbd' => new OpenBDProvider( $client ),
 			'ndl' => new CachedBookProvider( $cache, 'ndl', new NationalDietLibraryProvider( $client ) ),
 			'bnf' => new CachedBookProvider( $cache, 'bnf', SruBookProvider::france( $client ) ),
 			'dnb' => new CachedBookProvider( $cache, 'dnb', SruBookProvider::germany( $client ) ),

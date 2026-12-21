@@ -28,7 +28,7 @@
 		"BookPlusCountryProviders": {
 			"value": {
 				"KR": [ "nlk" ],
-				"JP": [ "ndl" ],
+				"JP": [ "ndl", "openbd" ],
 				"FR": [ "bnf" ],
 				"DE": [ "dnb" ]
 			},
