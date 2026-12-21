@@ -10,18 +10,27 @@ final class BookLookup {
 	) {
 	}
 
-	public function findBook( string $isbn ): ?Book {
+	public function findBook( string $isbn, ?float $deadline = null ): ?Book {
+		$cover = $this->coverProvider;
 		foreach ( $this->providers as $provider ) {
+			if ( $deadline !== null && hrtime( true ) >= $deadline ) {
+				break;
+			}
+			if ( $provider === $cover ) {
+				$cover = null;
+			}
 			try {
 				$book = $provider->findBook( $isbn );
 			} catch ( ProviderUnavailable ) {
 				continue;
 			}
 			if ( $book !== null ) {
-				if ( $book->coverUrl !== '' || $this->coverProvider === null || $provider === $this->coverProvider ) {
+				if ( $book->coverUrl !== '' || $cover === null ||
+					( $deadline !== null && hrtime( true ) >= $deadline )
+				) {
 					return $book;
 				}
-				return $this->addCover( $this->coverProvider, $isbn, $book );
+				return $this->addCover( $cover, $isbn, $book );
 			}
 		}
 		return null;

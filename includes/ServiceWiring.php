@@ -11,7 +11,7 @@ use MediaWiki\Extension\BookPlus\Provider\SruBookProvider;
 use MediaWiki\MediaWikiServices;
 
 return [
-	'BookPlus.BookLookup' => static function ( MediaWikiServices $services ): BookLookup {
+	'BookPlus.BookLookup' => static function ( MediaWikiServices $services ): CountryBookProvider {
 		$http = $services->getHttpRequestFactory();
 		$client = new CatalogClient( $http->createGuzzleClient( [
 			'timeout' => 3,
@@ -45,21 +45,18 @@ return [
 					$selected[$id] = $providers[$id];
 				}
 			}
-			return array_values( $selected );
+			return $selected;
 		};
 		$countryLookups = [];
 		foreach ( $config->get( 'BookPlusCountryProviders' ) as $country => $ids ) {
-			$countryLookups[$country] = new BookLookup( $selectProviders( $ids ) );
+			$countryLookups[$country] = $selectProviders( $ids );
 		}
-		$countryProvider = new CountryBookProvider(
+		return new CountryBookProvider(
 			$config->get( 'BookPlusIsbnCountries' ),
 			$countryLookups,
-			$config->get( 'BookPlusDefaultCountry' )
-		);
-		$worldwideIds = $config->get( 'BookPlusWorldwideProviders' );
-		return new BookLookup(
-			[ $countryProvider, ...$selectProviders( $worldwideIds ) ],
-			in_array( 'open-library', $worldwideIds, true ) ? $providers['open-library'] : null
+			$config->get( 'BookPlusDefaultCountry' ),
+			$selectProviders( $config->get( 'BookPlusWorldwideProviders' ) ),
+			$client
 		);
 	},
 ];

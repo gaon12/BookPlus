@@ -16,9 +16,17 @@ The book card and the unavailable message use [Codex](https://www.mediawiki.org/
 
 ## Providers
 
-BookPlus tries the catalog configured for the longest matching ISBN-13 prefix, then the worldwide providers in order. It stops at the first exact edition and displays the fields supplied by that catalog. Registration groups can cover several countries, so prefix mappings set a lookup preference.
+For each valid ISBN, BookPlus searches in this order.
 
-If the matched record has no cover and Open Library is enabled in `$wgBookPlusWorldwideProviders`, BookPlus checks Open Library for a cover for the same ISBN. The card links to the cover source separately from the original record. If no cover is available, the card shows a book icon. Covers and icons appear on both desktop and mobile skins.
+1. Try the providers for the longest matching ISBN-13 prefix. If no prefix matches, use the default country when configured.
+2. Try the worldwide providers in the order listed in `$wgBookPlusWorldwideProviders`.
+3. Try the remaining providers in the order listed in `$wgBookPlusCountryProviders`.
+
+BookPlus stops at the first exact edition. A missing record or a provider error moves the search to the next catalog. Each provider ID is tried at most once, including cover requests. The lookup has an eight-second budget. HTTP timeouts shrink as the deadline approaches, and no new requests start after it.
+
+An ISBN can reach any enabled catalog, even if its prefix maps to a different country. To prevent requests to a provider, remove its ID from every country and worldwide list.
+
+If the matched record has no cover and Open Library is enabled in `$wgBookPlusWorldwideProviders`, BookPlus checks Open Library for a cover for the same ISBN unless it already tried that catalog. The card links to the cover source separately from the original record. If no cover is available, the card shows a book icon. Covers and icons appear on both desktop and mobile skins.
 
 | Catalog | Provider ID | Default ISBN prefixes | API key |
 | --- | --- | --- | --- |
@@ -31,7 +39,7 @@ If the matched record has no cover and Open Library is enabled in `$wgBookPlusWo
 
 ### Set catalog priorities in LocalSettings.php
 
-The settings below reproduce the default catalog priorities. When setting a map or list, include all entries you want to use. Remove a country entry or set its list to `[]` to skip its catalog. Set `$wgBookPlusDefaultCountry` to a country code to try that catalog for ISBNs without a prefix match. The default is an empty string, which goes straight to the worldwide providers for those ISBNs.
+The settings below reproduce the default catalog priorities. When setting a map or list, include all entries you want to use. Remove a country entry or set its list to `[]` to skip its catalog. Set `$wgBookPlusDefaultCountry` to a country code to try that catalog for ISBNs without a prefix match. The default is an empty string, which tries worldwide providers first for those ISBNs.
 
 ```php
 $wgBookPlusIsbnCountries = [
@@ -54,7 +62,7 @@ $wgBookPlusWorldwideProviders = [ 'google-books', 'open-library' ];
 
 The prefix map can include longer publisher prefixes when they need a different catalog. For example, a more specific `9782…` entry overrides the broad French-language `9782` entry. Provider IDs that are unavailable, including providers awaiting an API key, are skipped.
 
-The Japanese provider uses the National Diet Library's own catalog dataset. Follow the [NDL Search API terms](https://ndlsearch.ndl.go.jp/en/help/api). The French and German providers use their public SRU catalog APIs.
+The NDL provider uses the National Diet Library's own catalog dataset. Follow the [NDL Search API terms](https://ndlsearch.ndl.go.jp/en/help/api). The French and German providers use their public SRU catalog APIs.
 
 ### National Library of Korea
 
@@ -64,7 +72,7 @@ Get a key for the [National Library of Korea ISBN metadata API](https://www.nl.g
 $wgBookPlusNationalLibraryOfKoreaApiKey = getenv( 'BOOKPLUS_NLK_API_KEY' ) ?: '';
 ```
 
-Set `BOOKPLUS_NLK_API_KEY` in the environment of the PHP process serving the test wiki. Keep the value out of the repository and chat messages. When enabled, this provider looks up ISBNs in the Korean registration groups `978-89` and `979-11`. The page labels the date supplied by the library as the expected publication date. Try `Special:BookSources/9791195866786` with a configured key and check that the card links to the National Library of Korea.
+Set `BOOKPLUS_NLK_API_KEY` in the environment of the PHP process serving the test wiki. Keep the value out of the repository and chat messages. This provider has priority for the Korean registration groups `978-89` and `979-11`. The page labels the date supplied by the library as the expected publication date. Try `Special:BookSources/9791195866786` with a configured key and check that the card links to the National Library of Korea.
 
 ### Google Books
 
@@ -80,7 +88,9 @@ Google Books results link to the edition on Google Books and display its attribu
 
 [Open Library](https://openlibrary.org/dev/docs/api/books) provides worldwide lookups without an API key. Set MediaWiki's `$wgHTTPUserAgentContact` to your operator contact address so Open Library can identify your wiki's requests. Follow its [API usage guidelines](https://openlibrary.org/developers/api).
 
-Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the Japanese, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
+### Requests and caching
+
+Lookups run on the server. The API receives the normalized ISBN, the server's HTTP user agent, and a provider key when one is required. Each request uses short connection and read timeouts so an unavailable catalog can fall through to the next one. The reader's browser loads any cover and attribution image from the provider without a referrer. BookPlus uses MediaWiki's shared cache for Open Library and the NDL, French, and German catalogs. The cache keeps a match for one day, a miss for 15 minutes, or an upstream failure for one minute. Google Books and National Library of Korea lookups run without shared caching.
 
 ## Add a provider
 

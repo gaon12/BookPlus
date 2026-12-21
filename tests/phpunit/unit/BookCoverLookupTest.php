@@ -74,6 +74,14 @@ final class BookCoverLookupTest extends TestCase {
 		$this->assertSame( $primary, $lookup->findBook( self::ISBN ) );
 	}
 
+	public function testDoesNotRetryAnEarlierCoverMiss(): void {
+		$cover = $this->createMock( BookProvider::class );
+		$cover->expects( $this->once() )->method( 'findBook' )->willReturn( null );
+		$book = new Book( 'Test', 'source', 'https://example.test/' );
+		$lookup = new BookLookup( [ $cover, $this->provider( $book ) ], $cover );
+		$this->assertSame( $book, $lookup->findBook( self::ISBN ) );
+	}
+
 	private function provider( Book $book ): BookProvider {
 		$provider = $this->createMock( BookProvider::class );
 		$provider->expects( $this->once() )->method( 'findBook' )->with( self::ISBN )->willReturn( $book );

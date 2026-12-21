@@ -6,11 +6,16 @@ use DOMDocument;
 use DOMXPath;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
-use GuzzleHttp\Psr7\Utils;
 use RuntimeException;
 
 final class CatalogClient {
 	private const MAX_BYTES = 512 * 1024;
+
+	private ?float $deadline = null;
+
+	public function setDeadline( ?float $deadline ): void {
+		$this->deadline = $deadline;
+	}
 
 	public function __construct( private readonly ClientInterface $http ) {
 	}
@@ -38,8 +43,20 @@ final class CatalogClient {
 	}
 
 	private function get( string $endpoint, array $query, string $accept ): string {
+		$options = [];
+		if ( $this->deadline !== null ) {
+			$remaining = ( $this->deadline - hrtime( true ) ) / 1e9;
+			if ( $remaining < 0.01 ) {
+				throw new ProviderUnavailable( 'The lookup timed out.' );
+			}
+			$options = [
+				'timeout' => min( 3, $remaining ),
+				'connect_timeout' => min( 1, $remaining ),
+				'read_timeout' => min( 2, $remaining ),
+			];
+		}
 		try {
-			$response = $this->http->request( 'GET', $endpoint, [
+			$response = $this->http->request( 'GET', $endpoint, $options + [
 				'query' => $query,
 				'headers' => [ 'Accept' => $accept ],
 				'allow_redirects' => false,
@@ -48,9 +65,19 @@ final class CatalogClient {
 			] );
 			$body = $response->getBody();
 			try {
-				$content = $response->getStatusCode() === 200
-					? Utils::copyToString( $body, self::MAX_BYTES + 1 )
-					: '';
+				$content = '';
+				if ( $response->getStatusCode() === 200 ) {
+					while ( !$body->eof() && strlen( $content ) <= self::MAX_BYTES ) {
+						$chunk = $body->read( min( 8192, self::MAX_BYTES + 1 - strlen( $content ) ) );
+						if ( $this->deadline !== null && hrtime( true ) >= $this->deadline ) {
+							throw new ProviderUnavailable( 'The lookup timed out.' );
+						}
+						if ( $chunk === '' ) {
+							break;
+						}
+						$content .= $chunk;
+					}
+				}
 			} finally {
 				$body->close();
 			}

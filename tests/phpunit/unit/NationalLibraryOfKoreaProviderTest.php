@@ -65,13 +65,12 @@ final class NationalLibraryOfKoreaProviderTest extends TestCase {
 		$this->assertSame( 'json', $query['result_style'] );
 	}
 
-	public function testOnlyQueriesKoreanRegistrationGroups(): void {
+	public function testAlsoQueriesForeignRegistrationGroups(): void {
 		$history = [];
 		$provider = $this->providerWithResponse( [ 'TOTAL_COUNT' => '0', 'docs' => [] ], $history );
 
 		$this->assertNull( $provider->findBook( '9780980200447' ) );
-		$this->assertSame( [], $history );
-		$this->assertNull( $provider->findBook( '9788901044002' ) );
+		$this->assertStringContainsString( 'isbn=9780980200447', $history[0]['request']->getUri()->getQuery() );
 		$this->assertCount( 1, $history );
 	}
 

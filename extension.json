@@ -36,11 +36,11 @@
 		},
 		"BookPlusDefaultCountry": {
 			"value": "",
-			"description": "Country code to try for ISBNs with no matching prefix. An empty value skips country lookup."
+			"description": "Country code to try for ISBNs with no matching prefix. An empty value tries worldwide providers first."
 		},
 		"BookPlusWorldwideProviders": {
 			"value": [ "google-books", "open-library" ],
-			"description": "Ordered worldwide provider IDs to try after the country catalog."
+			"description": "Ordered worldwide provider IDs to try after the preferred country and before remaining countries."
 		},
 		"BookPlusGoogleBooksApiKey": {
 			"value": "",

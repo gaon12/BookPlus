@@ -7,7 +7,7 @@ use MediaWiki\Html\Html;
 use MediaWiki\Output\OutputPage;
 
 final class BookInformationHandler implements BookInformationHook {
-	public function __construct( private readonly BookLookup $lookup ) {
+	public function __construct( private readonly BookProvider $lookup ) {
 	}
 
 	/** @inheritDoc */

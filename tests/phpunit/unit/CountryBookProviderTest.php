@@ -3,7 +3,6 @@
 namespace MediaWiki\Extension\BookPlus\Tests;
 
 use MediaWiki\Extension\BookPlus\Book;
-use MediaWiki\Extension\BookPlus\BookLookup;
 use MediaWiki\Extension\BookPlus\BookProvider;
 use MediaWiki\Extension\BookPlus\Provider\CountryBookProvider;
 use PHPUnit\Framework\TestCase;
@@ -26,10 +25,11 @@ final class CountryBookProviderTest extends TestCase {
 
 		$router = new CountryBookProvider(
 			[ '9782' => 'BE', '978207' => 'FR' ],
-			[ 'BE' => new BookLookup( [ $belgian ] ), 'FR' => new BookLookup( [ $french ] ) ],
-			''
+			[ 'BE' => [ 'be' => $belgian ], 'FR' => [ 'fr' => $french ] ],
+			'',
+			[ 'world' => $world ]
 		);
-		$this->assertSame( $expected, ( new BookLookup( [ $router, $world ] ) )->findBook( $isbn ) );
+		$this->assertSame( $expected, $router->findBook( $isbn ) );
 	}
 
 	public function testUnmatchedIsbnTriesConfiguredDefaultThenWorldwideCatalog(): void {
@@ -40,7 +40,42 @@ final class CountryBookProviderTest extends TestCase {
 		$world = $this->createMock( BookProvider::class );
 		$world->expects( $this->once() )->method( 'findBook' )->with( $isbn )->willReturn( $expected );
 
-		$router = new CountryBookProvider( [ '9782' => 'FR' ], [ 'FR' => new BookLookup( [ $local ] ) ], 'FR' );
-		$this->assertSame( $expected, ( new BookLookup( [ $router, $world ] ) )->findBook( $isbn ) );
+		$router = new CountryBookProvider(
+			[ '9782' => 'FR' ],
+			[ 'FR' => [ 'local' => $local ] ],
+			'FR',
+			[ 'world' => $world ]
+		);
+		$this->assertSame( $expected, $router->findBook( $isbn ) );
+	}
+
+	public function testExpandsInOrderWithoutDuplicates(): void {
+		$calls = [];
+		$providers = [];
+		foreach ( [ 'kr', 'jp', 'openbd', 'world', 'fr' ] as $id ) {
+			$provider = $this->createStub( BookProvider::class );
+			$provider->method( 'findBook' )->willReturnCallback(
+				static function () use ( &$calls, $id ) {
+					$calls[] = $id;
+					return $id === 'fr' ? new Book( 'Found', 'source', 'https://example.test/' ) : null;
+				}
+			);
+			$providers[$id] = $provider;
+		}
+		$router = new CountryBookProvider(
+			[ '9784' => 'JP' ],
+			[
+				'KR' => [ 'kr' => $providers['kr'] ],
+				'JP' => [ 'jp' => $providers['jp'], 'openbd' => $providers['openbd'] ],
+				'FR' => [ 'fr' => $providers['fr'] ],
+			],
+			'',
+			[ 'jp' => $providers['jp'], 'world' => $providers['world'] ]
+		);
+		$this->assertSame( 'Found', $router->findBook( '9784101010014' )->title );
+		$this->assertSame( [ 'jp', 'openbd', 'world', 'kr', 'fr' ], $calls );
+		$calls = [];
+		$this->assertSame( 'Found', $router->findBook( '9780980200447' )->title );
+		$this->assertSame( [ 'jp', 'world', 'kr', 'openbd', 'fr' ], $calls );
 	}
 }

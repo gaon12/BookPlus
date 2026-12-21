@@ -16,10 +16,6 @@ final class NationalLibraryOfKoreaProvider implements BookProvider {
 	}
 
 	public function findBook( string $isbn ): ?Book {
-		if ( !str_starts_with( $isbn, '97889' ) && !str_starts_with( $isbn, '97911' ) ) {
-			return null;
-		}
-
 		$payload = $this->client->getJson( 'https://www.nl.go.kr/seoji/SearchApi.do', [
 			'cert_key' => $this->apiKey,
 			'result_style' => 'json',
