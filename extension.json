@@ -15,6 +15,7 @@
 	},
 	"config": {
 		"BookPlusIsbnCountries": {
+			"merge_strategy": "provide_default",
 			"value": {
 				"9782": "FR",
 				"9783": "DE",
@@ -26,6 +27,7 @@
 			"description": "ISBN-13 prefixes mapped to the country catalog to try. The longest matching prefix wins."
 		},
 		"BookPlusCountryProviders": {
+			"merge_strategy": "provide_default",
 			"value": {
 				"KR": [ "nlk", "kakao" ],
 				"JP": [ "ndl", "openbd" ],
@@ -39,6 +41,7 @@
 			"description": "Country code to try for ISBNs with no matching prefix. An empty value tries worldwide providers first."
 		},
 		"BookPlusWorldwideProviders": {
+			"merge_strategy": "provide_default",
 			"value": [ "google-books", "open-library" ],
 			"description": "Ordered worldwide provider IDs to try after the preferred country and before remaining countries."
 		},

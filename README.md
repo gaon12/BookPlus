@@ -43,7 +43,7 @@ When that edition has no cover URL, BookPlus continues in the same order through
 
 ### Set catalog priorities in LocalSettings.php
 
-The settings below reproduce the default catalog priorities. When setting a map or list, include all entries you want to use. Remove a country entry or set its list to `[]` to skip its catalog. Set `$wgBookPlusDefaultCountry` to a country code to try that catalog for ISBNs without a prefix match. The default is an empty string, which tries worldwide providers first for those ISBNs.
+The settings below reproduce the default catalog priorities. Each configured map or list replaces its defaults. Include all entries you want to use. Set both provider lists to `[]` to disable all outbound catalog lookups. Remove a country entry or set its list to `[]` to skip its catalog. Set `$wgBookPlusDefaultCountry` to a country code to try that catalog for ISBNs without a prefix match. The default is an empty string, which tries worldwide providers first for those ISBNs.
 
 ```php
 $wgBookPlusIsbnCountries = [

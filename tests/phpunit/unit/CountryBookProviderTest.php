@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
  * @covers \MediaWiki\Extension\BookPlus\Provider\CountryBookProvider
  */
 final class CountryBookProviderTest extends TestCase {
+	public function testExplicitCatalogSettingsReplaceTheDefaults(): void {
+		$manifest = json_decode(
+			file_get_contents( dirname( __DIR__, 3 ) . '/extension.json' ), true, 512, JSON_THROW_ON_ERROR
+		);
+		// MediaWiki otherwise merges disabled catalogs back in and renumbers numeric ISBN prefixes.
+		foreach ( [ 'BookPlusIsbnCountries', 'BookPlusCountryProviders', 'BookPlusWorldwideProviders' ] as $key ) {
+			$this->assertSame( 'provide_default', $manifest['config'][$key]['merge_strategy'], $key );
+		}
+	}
+
 	public function testMostSpecificPrefixWinsAndStopsAfterAnExactMatch(): void {
 		$isbn = '9782070612758';
 		$expected = new Book(
